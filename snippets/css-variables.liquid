@@ -1,0 +1,39 @@
+{%- comment -%} Global CSS custom properties derived from theme settings. {%- endcomment -%}
+{{ settings.type_header_font | font_face: font_display: 'swap' }}
+{{ settings.type_body_font | font_face: font_display: 'swap' }}
+{% style %}
+  :root {
+    --color-bg: {{ settings.color_background }};
+    --color-surface: {{ settings.color_surface }};
+    --color-surface-2: {{ settings.color_secondary_background }};
+    --color-text: {{ settings.color_text }};
+    --color-muted: {{ settings.color_text_muted }};
+    --color-accent: {{ settings.color_accent }};
+    --color-accent-soft: {{ settings.color_accent_soft }};
+    --color-border: {{ settings.color_border }};
+    --color-button: {{ settings.color_button }};
+    --color-button-text: {{ settings.color_button_text }};
+
+    --color-bg-rgb: {{ settings.color_background.red }}, {{ settings.color_background.green }}, {{ settings.color_background.blue }};
+    --color-text-rgb: {{ settings.color_text.red }}, {{ settings.color_text.green }}, {{ settings.color_text.blue }};
+    --color-accent-rgb: {{ settings.color_accent.red }}, {{ settings.color_accent.green }}, {{ settings.color_accent.blue }};
+    --color-surface-rgb: {{ settings.color_surface.red }}, {{ settings.color_surface.green }}, {{ settings.color_surface.blue }};
+
+    --font-heading-family: {{ settings.type_header_font.family }}, {{ settings.type_header_font.fallback_families }};
+    --font-heading-weight: {{ settings.type_header_font.weight }};
+    --font-heading-style: {{ settings.type_header_font.style }};
+    --font-body-family: {{ settings.type_body_font.family }}, {{ settings.type_body_font.fallback_families }};
+    --font-body-weight: {{ settings.type_body_font.weight }};
+    --font-body-weight-bold: {{ settings.type_body_font.weight | plus: 300 | at_most: 900 }};
+    --font-body-style: {{ settings.type_body_font.style }};
+
+    --heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+
+    --page-width: {{ settings.page_width }}px;
+    --page-margin: {{ settings.page_margin }}px;
+    --section-spacing: {{ settings.section_spacing }}px;
+    --card-radius: {{ settings.card_radius }}px;
+    --button-radius: {{ settings.button_radius }}px;
+  }
+{% endstyle %}

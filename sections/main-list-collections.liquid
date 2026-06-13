@@ -1,0 +1,32 @@
+<div class="page-width section">
+  <div class="page-hero">
+    <span class="eyebrow eyebrow--center">{{ section.settings.eyebrow | default: 'Kategorien' }}</span>
+    <h1>{{ page_title }}</h1>
+    {%- if section.settings.subtitle != blank -%}<p class="section__lead mx-auto">{{ section.settings.subtitle }}</p>{%- endif -%}
+  </div>
+
+  <div class="cat-grid">
+    {%- for collection in collections -%}
+      <a class="cat-card {% unless collection.featured_image %}cat-card--placeholder{% endunless %} reveal" href="{{ collection.url }}">
+        <div class="cat-card__media">
+          {%- if collection.featured_image -%}{{ collection.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(min-width:750px) 50vw, 100vw', alt: collection.title }}
+          {%- else -%}{% render 'placeholder' %}{%- endif -%}
+        </div>
+        <div class="cat-card__body">
+          <h3 class="cat-card__title">{{ collection.title }}</h3>
+          <span class="cat-card__cta">Entdecken {% render 'icon', icon: 'arrow-right' %}</span>
+        </div>
+      </a>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Kollektionsliste",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "Kategorien" },
+    { "type": "textarea", "id": "subtitle", "label": "Untertitel" }
+  ]
+}
+{% endschema %}

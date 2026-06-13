@@ -1,0 +1,60 @@
+{%- paginate collection.products by section.settings.per_page -%}
+<div class="page-width">
+  <div class="collection-hero">
+    <span class="eyebrow eyebrow--center">Kollektion</span>
+    <h1>{{ collection.title }}</h1>
+    {%- if collection.description != blank -%}
+      <div class="rte section__lead mx-auto" style="margin-top:0.75rem;">{{ collection.description }}</div>
+    {%- endif -%}
+  </div>
+
+  <div class="collection-toolbar">
+    <span class="collection-count">{{ collection.products_count }} Produkte</span>
+    {%- if section.settings.show_sorting -%}
+      <form class="field" id="SortForm">
+        <select name="sort_by" class="select" onchange="this.form.submit()" aria-label="{{ 'products.facets.sort_by_label' | t }}">
+          {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name }}</option>
+          {%- endfor -%}
+        </select>
+      </form>
+    {%- endif -%}
+  </div>
+
+  {%- if collection.products.size > 0 -%}
+    <div class="product-grid">
+      {%- for product in collection.products -%}
+        <div class="reveal reveal--delay-{{ forloop.index0 | modulo: 4 | plus: 1 }}">{% render 'product-card', product: product %}</div>
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination" aria-label="Seiten">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}" aria-label="{{ 'general.pagination.previous' | t }}">{% render 'icon', icon: 'chevron-left' %}</a>{%- endif -%}
+        {%- for part in paginate.parts -%}
+          {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>
+          {%- else -%}<span class="{% if part.title == paginate.current_page %}current{% endif %}">{{ part.title }}</span>{%- endif -%}
+        {%- endfor -%}
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}" aria-label="{{ 'general.pagination.next' | t }}">{% render 'icon', icon: 'chevron-right' %}</a>{%- endif -%}
+      </nav>
+    {%- endif -%}
+  {%- else -%}
+    <div class="empty-state">
+      <h3>Noch keine Produkte</h3>
+      <p class="text-muted">In dieser Kollektion sind aktuell keine Produkte vorhanden.</p>
+      <a href="{{ routes.all_products_collection_url }}" class="btn btn--outline" style="margin-top:1rem;">Alle Produkte ansehen</a>
+    </div>
+  {%- endif -%}
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Kollektion",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Produkte pro Seite", "min": 8, "max": 24, "step": 4, "default": 12 },
+    { "type": "checkbox", "id": "show_sorting", "label": "Sortierung anzeigen", "default": true }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,363 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Lunova",
+    "theme_version": "1.0.0",
+    "theme_author": "Lunova",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "Logo & Branding",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "text",
+        "id": "logo_text",
+        "label": "Logo-Text (falls kein Bild)",
+        "info": "Wird als Wortmarke angezeigt, wenn kein Logo-Bild gewählt ist.",
+        "default": "Lunova"
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "min": 70,
+        "max": 240,
+        "step": 5,
+        "unit": "px",
+        "label": "Logo-Breite (Desktop)",
+        "default": 130
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Wird auf 32 × 32 px skaliert."
+      }
+    ]
+  },
+  {
+    "name": "Farben",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Flächen"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Hintergrund (Cream)",
+        "default": "#FAF6F0"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Karten / Flächen",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_secondary_background",
+        "label": "Sekundärfläche (Sand)",
+        "default": "#F1E9DD"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "Rahmen / feine Linien",
+        "default": "#E7DDCE"
+      },
+      {
+        "type": "header",
+        "content": "Text"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text (Soft Black)",
+        "default": "#2A2520"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "Text gedämpft",
+        "default": "#76695B"
+      },
+      {
+        "type": "header",
+        "content": "Akzent (Rotlicht)"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "Akzent — warmes Koralle",
+        "default": "#CE805B"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_soft",
+        "label": "Akzent weich — Champagne / Rosé",
+        "default": "#F4E2D6"
+      },
+      {
+        "type": "header",
+        "content": "Buttons"
+      },
+      {
+        "type": "color",
+        "id": "color_button",
+        "label": "Primärer Button — Hintergrund",
+        "default": "#2A2520"
+      },
+      {
+        "type": "color",
+        "id": "color_button_text",
+        "label": "Primärer Button — Text",
+        "default": "#FAF6F0"
+      }
+    ]
+  },
+  {
+    "name": "Typografie",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Überschriften"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "label": "Schriftart Überschriften",
+        "default": "cormorant_garamond_n6"
+      },
+      {
+        "type": "range",
+        "id": "heading_scale",
+        "min": 90,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "label": "Größe Überschriften",
+        "default": 110
+      },
+      {
+        "type": "header",
+        "content": "Fließtext"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "Schriftart Fließtext",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "min": 90,
+        "max": 120,
+        "step": 5,
+        "unit": "%",
+        "label": "Größe Fließtext",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1100,
+        "max": 1500,
+        "step": 20,
+        "unit": "px",
+        "label": "Maximale Inhaltsbreite",
+        "default": 1340
+      },
+      {
+        "type": "range",
+        "id": "page_margin",
+        "min": 16,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "Seitenrand (Mobile)",
+        "default": 22
+      },
+      {
+        "type": "range",
+        "id": "section_spacing",
+        "min": 40,
+        "max": 140,
+        "step": 4,
+        "unit": "px",
+        "label": "Abstand zwischen Sektionen",
+        "default": 96
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "min": 0,
+        "max": 32,
+        "step": 2,
+        "unit": "px",
+        "label": "Eckenradius Karten",
+        "default": 22
+      },
+      {
+        "type": "range",
+        "id": "button_radius",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "unit": "px",
+        "label": "Eckenradius Buttons",
+        "default": 40
+      }
+    ]
+  },
+  {
+    "name": "Produktkarten",
+    "settings": [
+      {
+        "type": "select",
+        "id": "card_image_ratio",
+        "label": "Bildformat",
+        "options": [
+          { "value": "portrait", "label": "Hochformat (4:5)" },
+          { "value": "square", "label": "Quadratisch (1:1)" },
+          { "value": "landscape", "label": "Querformat (4:3)" }
+        ],
+        "default": "portrait"
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_vendor",
+        "label": "Marke anzeigen",
+        "default": false
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_rating",
+        "label": "Sterne-Bewertung anzeigen",
+        "info": "Platzhalter-Bewertung über Produkt-Metafelder steuerbar.",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_quick_add",
+        "label": "Quick-Add Button anzeigen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_second_image",
+        "label": "Zweites Bild bei Hover",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Animationen",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "animations_reveal_on_scroll",
+        "label": "Sanftes Einblenden beim Scrollen",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "animations_hover_lift",
+        "label": "Hover-Effekt auf Karten",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Warenkorb",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Warenkorb-Typ",
+        "options": [
+          { "value": "drawer", "label": "Seitlicher Warenkorb (Drawer)" },
+          { "value": "page", "label": "Eigene Seite" }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_note",
+        "label": "Bestellnotiz erlauben",
+        "default": false
+      },
+      {
+        "type": "richtext",
+        "id": "cart_note_text",
+        "label": "Hinweistext im Warenkorb",
+        "info": "Editierbar — kein fester Versand-/Garantietext vorgegeben.",
+        "default": "<p>Sichere Bezahlung. Versand- und Rückgabebedingungen sind im Footer einsehbar.</p>"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_trust",
+        "label": "Trust-Hinweise im Warenkorb anzeigen",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram_link",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook_link",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube_link",
+        "label": "YouTube URL"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok_link",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest_link",
+        "label": "Pinterest URL"
+      }
+    ]
+  },
+  {
+    "name": "Produktseite",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "product_show_sticky_buy",
+        "label": "Kaufbox auf Desktop fixiert (sticky)",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "product_show_rating",
+        "label": "Sterne-Bewertung anzeigen",
+        "default": true
+      }
+    ]
+  }
+]

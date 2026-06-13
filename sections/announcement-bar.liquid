@@ -1,0 +1,36 @@
+{%- comment -%}
+  Optional top info bar. Disabled by default — no hardcoded shipping/guarantee claims.
+  Fully editable and removable in the theme editor.
+{%- endcomment -%}
+{%- if section.settings.enabled and section.settings.text != blank -%}
+  <div class="announcement" data-announcement data-announcement-id="{{ section.id }}" {% if section.settings.bg_color != blank %}style="background:{{ section.settings.bg_color }};color:{{ section.settings.text_color }};"{% endif %}>
+    <div class="announcement__inner">
+      <span>
+        {%- if section.settings.link != blank -%}
+          <a href="{{ section.settings.link }}">{{ section.settings.text }}</a>
+        {%- else -%}
+          {{ section.settings.text }}
+        {%- endif -%}
+      </span>
+      {%- if section.settings.dismissible -%}
+        <button class="announcement__close" type="button" data-announcement-dismiss aria-label="{{ 'accessibility.close' | t }}" style="display:inline-flex;color:inherit;">{% render 'icon', icon: 'close' %}</button>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Info-Leiste (oben)",
+  "settings": [
+    { "type": "paragraph", "content": "Standardmäßig deaktiviert. Aktiviere die Leiste nur, wenn du echte, freigegebene Inhalte hast (kein vorgegebener Versand-/Rabatt-/Garantietext)." },
+    { "type": "checkbox", "id": "enabled", "label": "Info-Leiste anzeigen", "default": false },
+    { "type": "text", "id": "text", "label": "Text", "info": "Leer lassen = Leiste ausgeblendet." },
+    { "type": "url", "id": "link", "label": "Link (optional)" },
+    { "type": "checkbox", "id": "dismissible", "label": "Schließbar", "default": true },
+    { "type": "header", "content": "Farben (optional)" },
+    { "type": "color", "id": "bg_color", "label": "Hintergrund" },
+    { "type": "color", "id": "text_color", "label": "Text" }
+  ]
+}
+{% endschema %}

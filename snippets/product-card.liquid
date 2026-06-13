@@ -1,0 +1,137 @@
+{%- comment -%}
+  Premium product card. Works with a real `product` OR with placeholder params.
+  Params:
+    product        (optional) Shopify product
+    title          (optional) placeholder title
+    benefit        (optional) short benefit line
+    price          (optional) placeholder price text (e.g. "299 €")
+    compare_price  (optional) placeholder compare-at text
+    image          (optional) placeholder image object
+    image2         (optional) placeholder hover image object
+    badge          (optional) badge text
+    rating         (optional) rating value 0-5
+    rating_count   (optional) number of reviews
+    url            (optional) placeholder link
+{%- endcomment -%}
+
+{%- liquid
+  assign card_ratio = '4 / 5'
+  case settings.card_image_ratio
+    when 'square' then assign card_ratio = '1 / 1'
+    when 'landscape' then assign card_ratio = '4 / 3'
+  endcase
+
+  assign p_title = title
+  assign p_url = url | default: '#'
+  assign p_benefit = benefit
+  assign show_rating = settings.card_show_rating
+  assign r_value = rating
+  assign r_count = rating_count
+
+  if product != blank and product != empty
+    assign p_title = product.title
+    assign p_url = product.url
+    assign p_benefit = benefit | default: product.metafields.custom.benefit | default: product.metafields.descriptors.subtitle
+    assign r_value = product.metafields.reviews.rating.value | default: rating
+    assign r_count = product.metafields.reviews.rating_count.value | default: rating_count
+  endif
+
+  assign r_percent = 0
+  if r_value
+    assign r_percent = r_value | times: 1.0 | divided_by: 5.0 | times: 100
+  endif
+-%}
+
+<div class="product-card" style="--card-ratio: {{ card_ratio }};">
+  <a class="product-card__media" href="{{ p_url }}" aria-label="{{ p_title | escape }}">
+    {%- liquid
+      assign media_primary = null
+      assign media_secondary = null
+      if product != blank and product.featured_media
+        assign media_primary = product.featured_media
+        if product.media.size > 1
+          assign media_secondary = product.media[1]
+        endif
+      endif
+    -%}
+    {%- if media_primary -%}
+      {{ media_primary | image_url: width: 720 | image_tag: loading: 'lazy', widths: '320,480,600,720,900', class: 'img--primary', alt: media_primary.alt | default: p_title }}
+      {%- if media_secondary and settings.card_show_second_image -%}
+        {{ media_secondary | image_url: width: 720 | image_tag: loading: 'lazy', widths: '320,480,600,720,900', class: 'img--secondary', alt: p_title }}
+      {%- endif -%}
+    {%- elsif image != blank -%}
+      {{ image | image_url: width: 720 | image_tag: loading: 'lazy', widths: '320,480,600,720,900', class: 'img--primary', alt: p_title }}
+      {%- if image2 != blank and settings.card_show_second_image -%}
+        {{ image2 | image_url: width: 720 | image_tag: loading: 'lazy', widths: '320,480,600,720,900', class: 'img--secondary', alt: p_title }}
+      {%- endif -%}
+    {%- else -%}
+      {% render 'placeholder', name: 'product', class: 'img--primary' %}
+    {%- endif -%}
+
+    <div class="product-card__badges">
+      {%- if badge != blank -%}<span class="badge badge--ink">{{ badge }}</span>{%- endif -%}
+      {%- if product != blank -%}
+        {%- if product.available == false -%}
+          <span class="badge">{{ 'products.product.sold_out' | t }}</span>
+        {%- elsif product.compare_at_price > product.price -%}
+          <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+        {%- endif -%}
+      {%- elsif compare_price != blank -%}
+        <span class="badge badge--sale">{{ 'products.product.on_sale' | t }}</span>
+      {%- endif -%}
+    </div>
+
+    <span class="product-card__wish" aria-hidden="true">{% render 'icon', icon: 'heart' %}</span>
+  </a>
+
+  {%- if settings.card_show_quick_add and product != blank and product.available -%}
+    <div class="product-card__quick">
+      {%- if product.has_only_default_variant -%}
+        <product-form data-ajax="true">
+          <form method="post" action="{{ routes.cart_add_url }}">
+            <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            <button type="submit" class="btn btn--sm btn--block">{{ 'products.product.add_to_cart' | t }}</button>
+          </form>
+        </product-form>
+      {%- else -%}
+        <a href="{{ p_url }}" class="btn btn--sm btn--block">{{ 'products.product.choose_options' | t }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="product-card__body">
+    {%- if settings.card_show_vendor and product != blank and product.vendor != blank -%}
+      <span class="product-card__vendor">{{ product.vendor }}</span>
+    {%- endif -%}
+
+    <h3 class="product-card__title"><a href="{{ p_url }}">{{ p_title }}</a></h3>
+
+    {%- if p_benefit != blank -%}<p class="product-card__benefit">{{ p_benefit }}</p>{%- endif -%}
+
+    {%- if show_rating and r_value != blank -%}
+      <div class="rating product-card__rating">
+        <span class="rating__stars" style="--p: {{ r_percent }}%" role="img" aria-label="{{ 'accessibility.star_reviews_info' | t: rating_value: r_value, rating_max: 5 }}"></span>
+        {%- if r_count != blank -%}<span class="rating__count">({{ r_count }})</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="product-card__price">
+      {%- if product != blank -%}
+        {%- if product.compare_at_price > product.price -%}
+          <span class="price__sale">{{ product.price | money }}</span>
+          <span class="price__compare">{{ product.compare_at_price | money }}</span>
+        {%- else -%}
+          {%- if product.price_varies -%}{{ 'products.product.from_price_html' | t: price: product.price | money }}
+          {%- else -%}{{ product.price | money }}{%- endif -%}
+        {%- endif -%}
+      {%- else -%}
+        {%- if compare_price != blank -%}
+          <span class="price__sale">{{ price }}</span>
+          <span class="price__compare">{{ compare_price }}</span>
+        {%- else -%}
+          {{ price | default: '' }}
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>

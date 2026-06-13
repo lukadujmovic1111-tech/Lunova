@@ -1,0 +1,43 @@
+<section class="section">
+  <div class="page-width">
+    <div class="newsletter {% if section.settings.style == 'soft' %}newsletter--soft{% endif %} reveal">
+      {%- if section.settings.image != blank and section.settings.style != 'soft' -%}
+        <div class="newsletter__media">{{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '800,1200,1600', alt: '' }}</div>
+      {%- endif -%}
+      <div class="newsletter__inner">
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow eyebrow--center">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p>{{ section.settings.text }}</p>{%- endif -%}
+
+        {%- form 'customer', class: 'newsletter__form', data-newsletter-form: 'true' -%}
+          {%- if form.posted_successfully? -%}
+            <p class="form-status form-status--success" style="width:100%;">{{ 'general.newsletter_form.confirmation' | t }}</p>
+          {%- else -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            <input type="email" name="contact[email]" class="input" placeholder="{{ 'general.newsletter_form.email_placeholder' | t }}" required aria-label="{{ 'general.newsletter_form.email_placeholder' | t }}">
+            <button type="submit" class="btn btn--accent">{{ section.settings.button_label | default: 'Anmelden' }}</button>
+          {%- endif -%}
+        {%- endform -%}
+
+        {%- if section.settings.note != blank -%}<p class="newsletter__note">{{ section.settings.note }}</p>{%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Stil", "default": "ink", "options": [ { "value": "ink", "label": "Dunkel (mit optionalem Bild)" }, { "value": "soft", "label": "Soft (Champagne)" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "Community" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Werde Teil der Lunova Community" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Erhalte Beauty-Routinen, Wellness-Tipps und exklusive Lunova Updates direkt in dein Postfach." },
+    { "type": "text", "id": "button_label", "label": "Button — Text", "default": "Anmelden" },
+    { "type": "text", "id": "note", "label": "Hinweis", "default": "Abmeldung jederzeit möglich. Es gelten unsere Datenschutzhinweise." },
+    { "type": "image_picker", "id": "image", "label": "Hintergrundbild (nur Stil „Dunkel“)" }
+  ],
+  "presets": [ { "name": "Newsletter" } ]
+}
+{% endschema %}

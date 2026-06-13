@@ -1,0 +1,110 @@
+{%- liquid
+  case section.settings.color_scheme
+    when 'surface' then assign sc = 'section--surface'
+    when 'sand' then assign sc = 'section--sand'
+    when 'ink' then assign sc = 'section--ink'
+    else assign sc = ''
+  endcase
+  assign products = section.settings.collection.products
+  assign use_collection = false
+  if products.size > 0
+    assign use_collection = true
+  endif
+-%}
+
+<section class="section {{ sc }}">
+  <div class="page-width">
+    <div class="section__header section__header--split">
+      <div class="section__intro">
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2 class="reveal">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}<p class="section__lead reveal reveal--delay-1">{{ section.settings.subheading }}</p>{%- endif -%}
+      </div>
+      <div class="slider-nav" aria-hidden="true">
+        <button type="button" data-slider-prev aria-label="{{ 'accessibility.previous' | t }}">{% render 'icon', icon: 'arrow-left' %}</button>
+        <button type="button" data-slider-next aria-label="{{ 'accessibility.next' | t }}">{% render 'icon', icon: 'arrow-right' %}</button>
+      </div>
+    </div>
+
+    <div class="slider-wrap" data-slider>
+      <div class="slider">
+        {%- if use_collection -%}
+          {%- for product in products limit: section.settings.product_limit -%}
+            {% render 'product-card', product: product %}
+          {%- endfor -%}
+        {%- else -%}
+          {%- for block in section.blocks -%}
+            {% render 'product-card',
+              title: block.settings.title,
+              benefit: block.settings.benefit,
+              price: block.settings.price,
+              compare_price: block.settings.compare_price,
+              image: block.settings.image,
+              image2: block.settings.image2,
+              rating: block.settings.rating,
+              rating_count: block.settings.rating_count,
+              badge: block.settings.badge,
+              url: block.settings.link %}
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="text-center reveal" style="margin-top:2.5rem;">
+        <a href="{{ section.settings.button_link | default: routes.all_products_collection_url }}" class="btn btn--outline">{{ section.settings.button_label }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bestseller / Produkt-Slider",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "Farbschema", "default": "bg", "options": [ { "value": "bg", "label": "Cream" }, { "value": "surface", "label": "Weiß" }, { "value": "sand", "label": "Sand" }, { "value": "ink", "label": "Dunkel" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "Beliebt" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Entdecke unsere beliebtesten Produkte" },
+    { "type": "textarea", "id": "subheading", "label": "Unterüberschrift", "default": "Eine Auswahl, die sich besonders gut in moderne Beauty- und Wellness-Routinen einfügt." },
+    { "type": "collection", "id": "collection", "label": "Kollektion", "info": "Wenn gesetzt und mit Produkten gefüllt, werden echte Produkte angezeigt. Sonst die Platzhalter-Karten unten." },
+    { "type": "range", "id": "product_limit", "label": "Max. Produkte", "min": 4, "max": 12, "step": 1, "default": 8 },
+    { "type": "text", "id": "button_label", "label": "Button — Text", "default": "Alle Produkte ansehen" },
+    { "type": "url", "id": "button_link", "label": "Button — Link" }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Platzhalter-Produkt",
+      "settings": [
+        { "type": "paragraph", "content": "Wird nur angezeigt, wenn oben keine Kollektion mit Produkten gewählt ist." },
+        { "type": "image_picker", "id": "image", "label": "Bild" },
+        { "type": "image_picker", "id": "image2", "label": "Hover-Bild (optional)" },
+        { "type": "text", "id": "title", "label": "Produktname", "default": "Lunova Produkt" },
+        { "type": "text", "id": "benefit", "label": "Kurzer Benefit" },
+        { "type": "text", "id": "price", "label": "Preis", "default": "199 €" },
+        { "type": "text", "id": "compare_price", "label": "Vergleichspreis (optional)" },
+        { "type": "text", "id": "badge", "label": "Badge (optional)" },
+        { "type": "range", "id": "rating", "label": "Bewertung (Platzhalter)", "min": 0, "max": 5, "step": 0.1, "default": 4.8 },
+        { "type": "text", "id": "rating_count", "label": "Anzahl Bewertungen (Platzhalter)" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bestseller / Produkt-Slider",
+      "blocks": [
+        { "type": "product", "settings": { "title": "Lunova FaceMask Pro", "benefit": "Rotlicht-Maske für deine Beauty-Routine", "price": "279 €", "compare_price": "329 €", "badge": "Beliebt", "rating": 4.9, "rating_count": "128" } },
+        { "type": "product", "settings": { "title": "Lunova Glow Wand", "benefit": "Kompaktes Tool für gezielte Anwendungen", "price": "129 €", "rating": 4.7, "rating_count": "86" } },
+        { "type": "product", "settings": { "title": "Lunova RedLight Panel Mini", "benefit": "Flexibles Panel für zuhause", "price": "199 €", "rating": 4.8, "rating_count": "64" } },
+        { "type": "product", "settings": { "title": "Lunova RedLight Panel Home", "benefit": "Für größere Körperbereiche", "price": "449 €", "compare_price": "499 €", "rating": 4.9, "rating_count": "52" } },
+        { "type": "product", "settings": { "title": "Lunova Recovery Pad", "benefit": "Wohltuende Wärme nach dem Training", "price": "159 €", "rating": 4.7, "rating_count": "41" } },
+        { "type": "product", "settings": { "title": "Lunova EyeGlow", "benefit": "Sanfte Anwendung für die Augenpartie", "price": "99 €", "rating": 4.6, "rating_count": "37" } },
+        { "type": "product", "settings": { "title": "Lunova BodyLight", "benefit": "Großflächige Wellness-Anwendung", "price": "549 €", "rating": 4.9, "rating_count": "29" } },
+        { "type": "product", "settings": { "title": "Lunova SkinCare Set", "benefit": "Dein komplettes Glow-Ritual", "price": "189 €", "compare_price": "219 €", "badge": "Set", "rating": 4.8, "rating_count": "73" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

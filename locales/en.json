@@ -1,0 +1,163 @@
+{
+  "general": {
+    "meta": {
+      "tags": "Tagged with {{ tags }}",
+      "page": "Page {{ page }}"
+    },
+    "search": {
+      "search": "Search",
+      "placeholder": "What are you looking for?",
+      "no_results": "No results found for “{{ terms }}”.",
+      "results_with_count": "{{ count }} result for “{{ terms }}”",
+      "results_with_count_plural": "{{ count }} results for “{{ terms }}”",
+      "reset": "Clear search"
+    },
+    "pagination": {
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{ number }}"
+    },
+    "newsletter_form": {
+      "email_placeholder": "Your email address",
+      "button_label": "Subscribe",
+      "confirmation": "Thank you — you are now part of the Lunova community.",
+      "error": "Please enter a valid email address."
+    },
+    "social": {
+      "instagram": "Instagram",
+      "facebook": "Facebook",
+      "youtube": "YouTube",
+      "tiktok": "TikTok",
+      "pinterest": "Pinterest"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "cart": "Cart",
+    "search": "Search",
+    "previous": "Previous",
+    "next": "Next",
+    "loading": "Loading",
+    "star_reviews_info": "{{ rating_value }} out of {{ rating_max }} stars",
+    "unit_price_separator": "per",
+    "quantity_increase": "Increase quantity",
+    "quantity_decrease": "Decrease quantity"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "quick_add": "Quick add",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "on_sale": "Sale",
+      "new": "New",
+      "from_price_html": "from {{ price }}",
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "quantity": "Quantity",
+      "view_full_details": "View product",
+      "vendor": "Brand",
+      "include_taxes": "Taxes included.",
+      "shipping_policy_html": "Shipping calculated at checkout.",
+      "choose_options": "Choose options"
+    },
+    "facets": {
+      "sort_by_label": "Sort by",
+      "filter_by_label": "Filter",
+      "product_count": "{{ product_count }} of {{ count }} products",
+      "clear": "Clear"
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Your cart",
+      "empty": "Your cart is empty.",
+      "continue_shopping": "Continue shopping",
+      "subtotal": "Subtotal",
+      "checkout": "Checkout",
+      "remove": "Remove",
+      "taxes_and_shipping_at_checkout": "Taxes and shipping calculated at checkout.",
+      "note": "Order note",
+      "update": "Update",
+      "view_cart": "View cart"
+    },
+    "label": {
+      "product": "Product",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total"
+    }
+  },
+  "templates": {
+    "search": {
+      "title": "Search results",
+      "results_for_html": "Results for “{{ terms }}”",
+      "no_results_html": "No results for “{{ terms }}”. Try another search term."
+    },
+    "contact": {
+      "form": {
+        "name": "Name",
+        "email": "Email",
+        "phone": "Phone",
+        "message": "Message",
+        "send": "Send message",
+        "post_success": "Thanks for your message. We will get back to you as soon as possible.",
+        "error_heading": "Please review the following:"
+      }
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you were looking for does not exist.",
+      "link": "Back to home"
+    },
+    "cart": {
+      "cart": "Cart"
+    }
+  },
+  "blogs": {
+    "article": {
+      "read_more": "Read article",
+      "back_to_blog": "Back to blog",
+      "comments": "Comments",
+      "tags": "Topics"
+    }
+  },
+  "sections": {
+    "header": {
+      "menu": "Menu",
+      "cart_count": "Items in cart: {{ count }}",
+      "search": "Search"
+    },
+    "footer": {
+      "copyright": "All rights reserved."
+    }
+  },
+  "customer": {
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "view_addresses": "View addresses",
+      "return": "Back to account"
+    },
+    "login": {
+      "title": "Sign in",
+      "email": "Email",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "forgot_password": "Forgot password?",
+      "create_account": "Create account",
+      "guest_continue": "Continue as guest"
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create account"
+    }
+  }
+}

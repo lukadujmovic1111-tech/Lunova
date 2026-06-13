@@ -1,0 +1,37 @@
+<div class="page-width section">
+  <div class="section__header section__header--split">
+    <div class="section__intro"><h1>{{ 'customer.account.title' | t }}</h1><p class="text-muted">{{ customer.email }}</p></div>
+    <a href="{{ routes.account_logout_url }}" class="btn btn--outline btn--sm">Abmelden</a>
+  </div>
+
+  <div class="media-text" style="align-items:start;">
+    <div>
+      <h3 style="margin-bottom:1rem;">Bestellungen</h3>
+      {%- paginate customer.orders by 10 -%}
+        {%- if customer.orders.size > 0 -%}
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            {%- for order in customer.orders -%}
+              <a href="{{ order.customer_url }}" class="cart-summary-card" style="display:flex;justify-content:space-between;gap:1rem;align-items:center;text-decoration:none;">
+                <span><strong>{{ order.name }}</strong><br><span class="text-muted" style="font-size:0.85rem;">{{ order.created_at | date: '%-d. %B %Y' }}</span></span>
+                <span>{{ order.total_price | money }} · {{ order.financial_status_label }}</span>
+              </a>
+            {%- endfor -%}
+          </div>
+        {%- else -%}
+          <p class="text-muted">Du hast noch keine Bestellungen.</p>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+    <div>
+      <h3 style="margin-bottom:1rem;">Adresse</h3>
+      <div class="cart-summary-card">
+        {%- if customer.default_address -%}
+          {{ customer.default_address | format_address }}
+        {%- else -%}
+          <p class="text-muted">Noch keine Adresse hinterlegt.</p>
+        {%- endif -%}
+        <a href="{{ routes.account_addresses_url }}" class="btn btn--outline btn--sm btn--block" style="margin-top:1rem;">{{ 'customer.account.view_addresses' | t }}</a>
+      </div>
+    </div>
+  </div>
+</div>

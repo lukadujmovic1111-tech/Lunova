@@ -1,0 +1,46 @@
+<div class="page-width section">
+  <div class="section__header">
+    <a class="link-arrow" href="{{ routes.account_url }}" style="margin-bottom:1rem;">{% render 'icon', icon: 'arrow-left' %} {{ 'customer.account.return' | t }}</a>
+    <h1>{{ order.name }}</h1>
+    <p class="text-muted">{{ order.created_at | date: '%-d. %B %Y, %H:%M' }}</p>
+  </div>
+
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;">
+      <thead>
+        <tr style="text-align:left;border-bottom:1px solid var(--color-border);">
+          <th style="padding:0.75rem 0;">{{ 'cart.label.product' | t }}</th>
+          <th style="padding:0.75rem 0;">{{ 'cart.label.quantity' | t }}</th>
+          <th style="padding:0.75rem 0;text-align:right;">{{ 'cart.label.total' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {%- for line in order.line_items -%}
+          <tr style="border-bottom:1px solid var(--color-border);">
+            <td style="padding:0.85rem 0;"><a href="{{ line.product.url }}">{{ line.title }}</a></td>
+            <td style="padding:0.85rem 0;">{{ line.quantity }}</td>
+            <td style="padding:0.85rem 0;text-align:right;">{{ line.final_line_price | money }}</td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+      <tfoot>
+        <tr><td colspan="2" style="padding:0.6rem 0;text-align:right;">{{ 'cart.general.subtotal' | t }}</td><td style="text-align:right;">{{ order.line_items_subtotal_price | money }}</td></tr>
+        {%- for discount in order.cart_level_discount_applications -%}
+          <tr><td colspan="2" style="padding:0.3rem 0;text-align:right;">{{ discount.title }}</td><td style="text-align:right;">-{{ discount.total_allocated_amount | money }}</td></tr>
+        {%- endfor -%}
+        {%- for shipping in order.shipping_methods -%}
+          <tr><td colspan="2" style="padding:0.3rem 0;text-align:right;">Versand ({{ shipping.title }})</td><td style="text-align:right;">{{ shipping.price | money }}</td></tr>
+        {%- endfor -%}
+        {%- for tax in order.tax_lines -%}
+          <tr><td colspan="2" style="padding:0.3rem 0;text-align:right;">{{ tax.title }}</td><td style="text-align:right;">{{ tax.price | money }}</td></tr>
+        {%- endfor -%}
+        <tr><td colspan="2" style="padding:0.6rem 0;text-align:right;"><strong>{{ 'cart.label.total' | t }}</strong></td><td style="text-align:right;"><strong>{{ order.total_price | money }}</strong></td></tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <div class="media-text" style="margin-top:2.5rem;align-items:start;">
+    <div><h3>Lieferadresse</h3><div class="cart-summary-card">{{ order.shipping_address | format_address }}</div></div>
+    <div><h3>Rechnungsadresse</h3><div class="cart-summary-card">{{ order.billing_address | format_address }}</div></div>
+  </div>
+</div>

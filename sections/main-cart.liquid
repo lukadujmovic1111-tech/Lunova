@@ -1,0 +1,72 @@
+<div class="page-width section">
+  <div class="page-hero" style="text-align:left;padding-bottom:1.5rem;margin:0;">
+    <h1>{{ 'cart.general.title' | t }}</h1>
+  </div>
+
+  {%- if cart.item_count == 0 -%}
+    <div class="empty-state">
+      {% render 'icon', icon: 'cart', class: 'icon-lg' %}
+      <h3 style="margin-top:1rem;">{{ 'cart.general.empty' | t }}</h3>
+      <a href="{{ routes.all_products_collection_url }}" class="btn" style="margin-top:1rem;">{{ 'cart.general.continue_shopping' | t }}</a>
+    </div>
+  {%- else -%}
+    <form action="{{ routes.cart_url }}" method="post" novalidate class="cart-page">
+      <div class="cart-page__items">
+        {%- for item in cart.items -%}
+          <div class="line-item" style="grid-template-columns: 96px 1fr;">
+            <a class="line-item__media" href="{{ item.url }}">
+              {%- if item.image -%}<img src="{{ item.image | image_url: width: 200 }}" alt="{{ item.product.title | escape }}" loading="lazy">{%- endif -%}
+            </a>
+            <div class="line-item__content">
+              <div class="line-item__row" style="align-items:flex-start;">
+                <div>
+                  <a href="{{ item.url }}"><p class="line-item__title">{{ item.product.title }}</p></a>
+                  {%- unless item.variant.title contains 'Default' -%}<p class="line-item__variant">{{ item.variant.title }}</p>{%- endunless -%}
+                </div>
+                <div class="line-item__price">
+                  {%- if item.original_line_price > item.final_line_price -%}<span class="price__compare">{{ item.original_line_price | money }}</span> {% endif -%}
+                  {{ item.final_line_price | money }}
+                </div>
+              </div>
+              <div class="line-item__row" style="margin-top:0.75rem;">
+                <div class="qty">
+                  <button type="button" data-qty-step="down" aria-label="{{ 'accessibility.quantity_decrease' | t }}">{% render 'icon', icon: 'minus' %}</button>
+                  <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" aria-label="{{ 'products.product.quantity' | t }}">
+                  <button type="button" data-qty-step="up" aria-label="{{ 'accessibility.quantity_increase' | t }}">{% render 'icon', icon: 'plus' %}</button>
+                </div>
+                <a class="line-item__remove" href="{{ item.url_to_remove }}">{{ 'cart.general.remove' | t }}</a>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+        <div style="margin-top:1rem;"><button type="submit" name="update" class="btn btn--outline btn--sm">{{ 'cart.general.update' | t }}</button></div>
+      </div>
+
+      <aside class="cart-page__summary">
+        <div class="cart-summary-card">
+          <div class="cart-drawer__subtotal"><span>{{ 'cart.general.subtotal' | t }}</span><strong>{{ cart.total_price | money }}</strong></div>
+          <p class="cart-drawer__taxnote">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+          {%- if settings.cart_show_note -%}
+            <details class="product-accordion"><summary>{{ 'cart.general.note' | t }} <span class="faq__icon">{% render 'icon', icon: 'caret' %}</span></summary>
+              <div class="product-accordion__panel"><textarea name="note" class="textarea" style="min-height:90px;">{{ cart.note }}</textarea></div>
+            </details>
+          {%- endif -%}
+          <button type="submit" name="checkout" class="btn btn--block" style="margin-top:1rem;">{{ 'cart.general.checkout' | t }}</button>
+          {%- if settings.cart_show_trust -%}
+            <div class="cart-drawer__trust" style="margin-top:1.25rem;">
+              <span>{% render 'icon', icon: 'lock' %} Sichere Bezahlung</span>
+              <span>{% render 'icon', icon: 'refresh' %} Einfache Rückgabe</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </aside>
+    </form>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Warenkorb",
+  "settings": []
+}
+{% endschema %}

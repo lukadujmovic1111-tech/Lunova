@@ -1,0 +1,115 @@
+<footer class="footer">
+  <div class="page-width">
+
+    <div class="footer__top">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'brand' -%}
+          <div class="footer__brand" {{ block.shopify_attributes }}>
+            {%- if settings.logo != blank -%}
+              {{ settings.logo | image_url: width: 360 | image_tag: alt: shop.name, class: 'footer__brand-img', loading: 'lazy', widths: '120,240,360' }}
+            {%- else -%}
+              <div class="footer__brand-logo">{{ settings.logo_text | default: 'Lunova' }}<span class="dot">.</span></div>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}<div class="footer__brand-text rte">{{ block.settings.text }}</div>{%- endif -%}
+            {%- if block.settings.show_social -%}<div class="footer__social">{% render 'social-icons' %}</div>{%- endif -%}
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'newsletter' -%}
+          <div class="footer__newsletter" {{ block.shopify_attributes }}>
+            <p class="footer__col-title">{{ block.settings.heading | default: 'Newsletter' }}</p>
+            {%- if block.settings.text != blank -%}<p style="font-size:0.92rem;margin-bottom:1rem;">{{ block.settings.text }}</p>{%- endif -%}
+            {%- form 'customer', class: 'newsletter__form', data-newsletter-form: 'true' -%}
+              <input type="hidden" name="contact[tags]" value="newsletter">
+              <input type="email" name="contact[email]" class="input" placeholder="{{ 'general.newsletter_form.email_placeholder' | t }}" required aria-label="{{ 'general.newsletter_form.email_placeholder' | t }}">
+              <button type="submit" class="btn btn--accent">{{ block.settings.button_label | default: 'Anmelden' }}</button>
+            {%- endform -%}
+            <p class="form-status" data-newsletter-status></p>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="footer__cols">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'link_column' -%}
+          <div class="footer__col" {{ block.shopify_attributes }}>
+            <p class="footer__col-title">{{ block.settings.title }}</p>
+            <div class="footer__links">
+              {%- assign lines = block.settings.links | strip | newline_to_br | split: '<br />' -%}
+              {%- for line in lines -%}
+                {%- assign parts = line | strip | split: '|' -%}
+                {%- assign lbl = parts[0] | strip -%}
+                {%- if lbl != blank -%}<a href="{{ parts[1] | strip | default: '#' }}">{{ lbl }}</a>{%- endif -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="footer__bottom">
+      <span>{{ section.settings.copyright | default: '© Lunova' }} {{ 'now' | date: '%Y' }}. {{ 'sections.footer.copyright' | t }}</span>
+      {%- if section.settings.show_payment_icons -%}{% render 'payment-icons' %}{%- endif -%}
+    </div>
+  </div>
+
+  {%- if section.settings.disclaimer != blank -%}
+    <div class="page-width">
+      <div class="footer__disclaimer rte">{{ section.settings.disclaimer }}</div>
+    </div>
+  {%- endif -%}
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Zahlungsicons anzeigen", "default": true },
+    { "type": "text", "id": "copyright", "label": "Copyright-Text", "default": "© Lunova" },
+    { "type": "richtext", "id": "disclaimer", "label": "Hinweis / Disclaimer", "info": "Rechtlich sicher formulieren — keine medizinischen Heilversprechen.", "default": "<p>Lunova bietet Produkte für Wellness, Beauty und Selfcare. Die Anwendungen ersetzen keine medizinische Beratung, Diagnose oder Behandlung. Bei gesundheitlichen Fragen wende dich bitte an qualifiziertes Fachpersonal.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "brand",
+      "name": "Marke",
+      "limit": 1,
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Moderne Rotlicht-Wellness für deine tägliche Beauty- und Selfcare-Routine — durchdacht, hochwertig und gemacht für zuhause.</p>" },
+        { "type": "checkbox", "id": "show_social", "label": "Social-Media-Icons anzeigen", "default": true }
+      ]
+    },
+    {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Überschrift", "default": "Lunova Community" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Beauty-Routinen, Wellness-Tipps und exklusive Updates direkt in dein Postfach." },
+        { "type": "text", "id": "button_label", "label": "Button", "default": "Anmelden" }
+      ]
+    },
+    {
+      "type": "link_column",
+      "name": "Link-Spalte",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Spalte" },
+        { "type": "textarea", "id": "links", "label": "Links", "info": "Eine Zeile pro Link: Bezeichnung | /url" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "brand" },
+      { "type": "newsletter" },
+      { "type": "link_column", "settings": { "title": "Shop", "links": "Alle Produkte | /collections/all\nBestseller | /collections/bestseller\nRotlicht Masken | /collections/rotlicht-masken\nRotlicht Panels | /collections/rotlicht-panels\nZubehör | /collections/zubehoer" } },
+      { "type": "link_column", "settings": { "title": "Anwendungen", "links": "Hautbild & Glow | /pages/hautbild-glow\nAnti-Aging Routine | /pages/anti-aging-routine\nRegeneration | /pages/regeneration\nEntspannung | /pages/entspannung\nWohlbefinden | /pages/wohlbefinden" } },
+      { "type": "link_column", "settings": { "title": "Hilfe", "links": "Kontakt | /pages/kontakt\nVersand | /pages/versand\nRückgabe | /pages/rueckgabe\nFAQ | /pages/faq\nSendungsverfolgung | /pages/sendungsverfolgung" } },
+      { "type": "link_column", "settings": { "title": "Wissen", "links": "Rotlicht Grundlagen | /pages/rotlicht-grundlagen\nAnwendung | /pages/anwendung\nTechnologie | /pages/technologie\nBlog | /blogs/journal" } },
+      { "type": "link_column", "settings": { "title": "Rechtliches", "links": "Impressum | /pages/impressum\nDatenschutz | /policies/privacy-policy\nAGB | /policies/terms-of-service\nWiderruf | /policies/refund-policy" } }
+    ]
+  }
+}
+{% endschema %}

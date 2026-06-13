@@ -1,0 +1,13 @@
+{%- comment -%} Params: s (settings), has_media (bool) {%- endcomment -%}
+{%- if s.video != blank -%}
+  {{ s.video | video_tag: image_size: '1600x', autoplay: true, loop: true, muted: true, controls: false, playsinline: true }}
+{%- elsif s.image != blank -%}
+  {%- if s.image_mobile != blank -%}
+    {{ s.image | image_url: width: 2000 | image_tag: class: 'hide-mobile', widths: '800,1200,1600,2000', sizes: '100vw', loading: 'eager', alt: s.heading | default: shop.name }}
+    {{ s.image_mobile | image_url: width: 1100 | image_tag: class: 'hide-desktop', widths: '500,750,1100', sizes: '100vw', loading: 'eager', alt: s.heading | default: shop.name }}
+  {%- else -%}
+    {{ s.image | image_url: width: 2000 | image_tag: widths: '600,900,1200,1600,2000', sizes: '100vw', loading: 'eager', alt: s.heading | default: shop.name }}
+  {%- endif -%}
+{%- else -%}
+  <div class="media-placeholder hero-placeholder"><span class="placeholder-mono">Lunova</span></div>
+{%- endif -%}

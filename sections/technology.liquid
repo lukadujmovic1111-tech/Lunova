@@ -1,0 +1,92 @@
+{%- liquid
+  case section.settings.color_scheme
+    when 'surface' then assign sc = 'section--surface'
+    when 'sand' then assign sc = 'section--sand'
+    when 'ink' then assign sc = 'section--ink'
+    else assign sc = ''
+  endcase
+-%}
+
+<section class="section {{ sc }}">
+  <div class="page-width">
+    <div class="section__header section__header--center">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow eyebrow--center">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="reveal">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<p class="section__lead mx-auto reveal reveal--delay-1">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+
+    {%- if section.settings.show_spectrum -%}
+      <div class="reveal" style="max-width:760px;margin:0 auto clamp(2rem,4vw,3rem);">
+        <div class="tech-spectrum"></div>
+        <div class="tech-spectrum-labels">
+          <span>{{ section.settings.spectrum_left | default: 'Sichtbares Rotlicht' }}</span>
+          <span>{{ section.settings.spectrum_right | default: 'Nahinfrarot' }}</span>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="grid grid--3">
+      {%- for block in section.blocks -%}
+        <div class="tech-card reveal reveal--delay-{{ forloop.index }}" {{ block.shopify_attributes }}>
+          <div class="tech-card__wave">
+            <svg viewBox="0 0 200 56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M2 28 C 18 4, 34 4, 50 28 S 82 52, 98 28 S 130 4, 146 28 S 178 52, 198 28"/>
+            </svg>
+          </div>
+          <div class="tech-card__title">
+            <h3 style="margin:0;">{{ block.settings.title }}</h3>
+            {%- if block.settings.value != blank -%}<span class="tech-card__value">{{ block.settings.value }}</span>{%- endif -%}
+          </div>
+          <p class="text-muted" style="margin-top:0.6rem;">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.button_label != blank -%}
+      <div class="text-center reveal" style="margin-top:2.5rem;">
+        <a href="{{ section.settings.button_link | default: '#' }}" class="btn {% if sc == 'section--ink' %}btn--light{% else %}btn--accent{% endif %}">{{ section.settings.button_label }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Technologie / Wissenschaft",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "Farbschema", "default": "ink", "options": [ { "value": "bg", "label": "Cream" }, { "value": "surface", "label": "Weiß" }, { "value": "sand", "label": "Sand" }, { "value": "ink", "label": "Dunkel" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "Technologie" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Moderne Rotlicht-Wellness, neu gedacht." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Lunova verbindet ausgewählte Lichttechnologie mit einfacher Anwendung und einem hochwertigen Design für zuhause. So wird Rotlicht zu einem festen Bestandteil deiner Beauty-, Wellness- und Selfcare-Routine." },
+    { "type": "header", "content": "Wellenlängen-Grafik (Platzhalter)" },
+    { "type": "checkbox", "id": "show_spectrum", "label": "Grafik anzeigen", "default": true },
+    { "type": "text", "id": "spectrum_left", "label": "Beschriftung links", "default": "Sichtbares Rotlicht" },
+    { "type": "text", "id": "spectrum_right", "label": "Beschriftung rechts", "default": "Nahinfrarot" },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "button_label", "label": "Button — Text", "default": "Mehr über die Technologie erfahren" },
+    { "type": "url", "id": "button_link", "label": "Button — Link" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Technologie-Karte",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Titel" },
+        { "type": "text", "id": "value", "label": "Wert / Wellenlänge (optional, editierbar)", "info": "Nur echte, belegbare Werte eintragen." },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Beschreibung" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Technologie / Wissenschaft",
+      "blocks": [
+        { "type": "card", "settings": { "title": "Rotlicht", "text": "Beliebt in modernen Beauty- und Wellness-Routinen – für gezielte Anwendungen im Alltag." } },
+        { "type": "card", "settings": { "title": "Nahinfrarot", "text": "Für wohltuende Wärme und Anwendungen, die sich besonders entspannend anfühlen." } },
+        { "type": "card", "settings": { "title": "Einfache Anwendung", "text": "Wenige Minuten reichen, um Lunova bewusst in deinen Tag zu integrieren." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

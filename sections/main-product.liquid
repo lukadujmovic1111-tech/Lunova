@@ -1,0 +1,203 @@
+{%- liquid
+  assign product = product
+  assign current = product.selected_or_first_available_variant
+  assign sticky = ''
+  if settings.product_show_sticky_buy
+    assign sticky = 'product-info--sticky'
+  endif
+  assign rating = product.metafields.reviews.rating.value
+  assign rating_count = product.metafields.reviews.rating_count.value
+  assign benefit = product.metafields.custom.benefit
+-%}
+
+<section class="section section--flush-top" style="padding-top:0;">
+  <div class="page-width">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Start</a> <span>/</span>
+      {%- if collection -%}<a href="{{ collection.url }}">{{ collection.title }}</a> <span>/</span>{%- endif -%}
+      <span>{{ product.title }}</span>
+    </nav>
+
+    <div class="product">
+      {%- comment -%} ---------- GALLERY ---------- {%- endcomment -%}
+      <div class="product-gallery" data-gallery>
+        {%- if product.media.size > 1 -%}
+          <div class="product-gallery__thumbs">
+            {%- for media in product.media -%}
+              <button type="button" class="product-gallery__thumb {% if forloop.first %}is-active{% endif %}" data-gallery-thumb data-full="{{ media | image_url: width: 1200 }}">
+                <img src="{{ media | image_url: width: 160 }}" alt="{{ media.alt | default: product.title | escape }}" loading="lazy" width="70" height="70">
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        <div class="product-gallery__main" data-gallery-main>
+          {%- if product.featured_media -%}
+            <img src="{{ product.featured_media | image_url: width: 1200 }}"
+                 srcset="{{ product.featured_media | image_url: width: 600 }} 600w, {{ product.featured_media | image_url: width: 900 }} 900w, {{ product.featured_media | image_url: width: 1200 }} 1200w"
+                 sizes="(min-width: 990px) 55vw, 100vw"
+                 alt="{{ product.featured_media.alt | default: product.title | escape }}" loading="eager" fetchpriority="high">
+          {%- else -%}
+            {% render 'placeholder' %}
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- comment -%} ---------- BUY BOX ---------- {%- endcomment -%}
+      <div class="product-info {{ sticky }}">
+        <div class="product-info__inner">
+          {%- if settings.card_show_vendor and product.vendor != blank -%}
+            <div class="product-info__vendor">{{ product.vendor }}</div>
+          {%- endif -%}
+          <h1 class="product-info__title">{{ product.title }}</h1>
+
+          {%- if settings.product_show_rating and rating != blank -%}
+            {%- assign rp = rating | times: 1.0 | divided_by: 5.0 | times: 100 -%}
+            <div class="product-info__rating">
+              <span class="rating__stars" style="--p: {{ rp }}%"></span>
+              {%- if rating_count != blank -%}<a href="#reviews">{{ rating_count }} Bewertungen</a>{%- endif -%}
+            </div>
+          {%- endif -%}
+
+          {%- if benefit != blank -%}<p class="product-info__benefit">{{ benefit }}</p>{%- endif -%}
+
+          <product-form data-ajax="true">
+            <variant-selector data-url="{{ product.url }}" data-money-format="{{ shop.money_format | escape }}">
+              <script type="application/json" data-variants-json>
+                [
+                  {%- for v in product.variants -%}
+                    {"id": {{ v.id }}, "options": {{ v.options | json }}, "price": {{ v.price | json }}, "compare_at_price": {{ v.compare_at_price | json }}, "available": {{ v.available | json }}, "title": {{ v.title | json }}}{%- unless forloop.last -%},{%- endunless -%}
+                  {%- endfor -%}
+                ]
+              </script>
+
+              <div class="product-info__price" data-variant-price>
+                {%- if current.compare_at_price > current.price -%}
+                  <span class="price__sale">{{ current.price | money }}</span>
+                  <span class="price__compare">{{ current.compare_at_price | money }}</span>
+                {%- else -%}
+                  {{ current.price | money }}
+                {%- endif -%}
+              </div>
+
+              <div class="product-info__divider"></div>
+
+              {%- form 'product', product, id: 'ProductForm', novalidate: 'novalidate' -%}
+                <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+
+                {%- unless product.has_only_default_variant -%}
+                  {%- for option in product.options_with_values -%}
+                    <div class="variant-group">
+                      <div class="variant-group__label"><span>{{ option.name }}</span></div>
+                      <div class="variant-options">
+                        {%- for value in option.values -%}
+                          <label class="variant-pill">
+                            <input type="radio" data-option-input name="option{{ option.position }}" value="{{ value | escape }}" {% if option.selected_value == value %}checked{% endif %}>
+                            {{ value }}
+                          </label>
+                        {%- endfor -%}
+                      </div>
+                    </div>
+                  {%- endfor -%}
+                {%- endunless -%}
+
+                <div class="product-buy">
+                  <div class="qty">
+                    <button type="button" data-qty-step="down" aria-label="{{ 'accessibility.quantity_decrease' | t }}">{% render 'icon', icon: 'minus' %}</button>
+                    <input type="number" name="quantity" value="1" min="1" inputmode="numeric" aria-label="{{ 'products.product.quantity' | t }}">
+                    <button type="button" data-qty-step="up" aria-label="{{ 'accessibility.quantity_increase' | t }}">{% render 'icon', icon: 'plus' %}</button>
+                  </div>
+                  <button type="submit" class="btn" data-add-button data-add-text="{{ 'products.product.add_to_cart' | t }}" data-soldout-text="{{ 'products.product.sold_out' | t }}" {% unless current.available %}disabled{% endunless %}>
+                    <span data-add-text>{% if current.available %}{{ 'products.product.add_to_cart' | t }}{% else %}{{ 'products.product.sold_out' | t }}{% endif %}</span>
+                  </button>
+                </div>
+
+                {%- if section.settings.show_dynamic_checkout -%}{{ form | payment_button }}{%- endif -%}
+              {%- endform -%}
+            </variant-selector>
+          </product-form>
+
+          {%- comment -%} benefit icons {%- endcomment -%}
+          {%- assign benefit_blocks = section.blocks | where: 'type', 'benefit' -%}
+          {%- if benefit_blocks.size > 0 -%}
+            <div class="product-benefits">
+              {%- for block in benefit_blocks -%}
+                <div class="product-benefit" {{ block.shopify_attributes }}>
+                  {% render 'icon', icon: block.settings.icon %}<span>{{ block.settings.text }}</span>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} trust row {%- endcomment -%}
+          {%- assign trust_blocks = section.blocks | where: 'type', 'trust' -%}
+          {%- if trust_blocks.size > 0 -%}
+            <div class="product-trust">
+              {%- for block in trust_blocks -%}
+                <span {{ block.shopify_attributes }}>{% render 'icon', icon: block.settings.icon %} {{ block.settings.text }}</span>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+
+          {%- comment -%} description {%- endcomment -%}
+          {%- if product.description != blank -%}
+            <div class="rte" style="margin-bottom:1rem;">{{ product.description }}</div>
+          {%- endif -%}
+
+          {%- comment -%} accordions {%- endcomment -%}
+          {%- assign acc_blocks = section.blocks | where: 'type', 'accordion' -%}
+          {%- if acc_blocks.size > 0 -%}
+            <div style="margin-top:0.5rem;">
+              {%- for block in acc_blocks -%}
+                <details class="product-accordion" {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+                  <summary>{{ block.settings.title }} <span class="faq__icon">{% render 'icon', icon: 'caret' %}</span></summary>
+                  <div class="product-accordion__panel rte">{{ block.settings.content }}</div>
+                </details>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Produkt",
+  "tag": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Express-Checkout-Button anzeigen (Shop Pay etc.)", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit-Icon",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "clock", "options": [
+          { "value": "clock", "label": "Uhr" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "glow", "label": "Glow" }, { "value": "gem", "label": "Edelstein" }, { "value": "home", "label": "Zuhause" }, { "value": "spa", "label": "Spa" }, { "value": "leaf", "label": "Blatt" }, { "value": "shield", "label": "Schild" }, { "value": "feather", "label": "Feder" }, { "value": "droplet", "label": "Tropfen" }
+        ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Benefit" }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "Trust-Hinweis",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "lock", "options": [
+          { "value": "lock", "label": "Sicher" }, { "value": "truck", "label": "Versand" }, { "value": "refresh", "label": "Rückgabe" }, { "value": "shield", "label": "Schild" }, { "value": "headset", "label": "Support" }, { "value": "package", "label": "Paket" }
+        ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Hinweis" }
+      ]
+    },
+    {
+      "type": "accordion",
+      "name": "Detail (Akkordeon)",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Titel", "default": "Details" },
+        { "type": "richtext", "id": "content", "label": "Inhalt", "default": "<p>Inhalt</p>" },
+        { "type": "checkbox", "id": "open", "label": "Standardmäßig geöffnet", "default": false }
+      ]
+    }
+  ]
+}
+{% endschema %}

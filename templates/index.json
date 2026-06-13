@@ -1,0 +1,174 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "blocks": {
+        "trust1": { "type": "trust", "settings": { "icon": "glow", "text": "Sanfte Rotlicht-Wellness" } },
+        "trust2": { "type": "trust", "settings": { "icon": "sparkle", "text": "Für deine tägliche Beauty-Routine" } },
+        "trust3": { "type": "trust", "settings": { "icon": "spa", "text": "Premium Home-Spa Erlebnis" } }
+      },
+      "block_order": ["trust1", "trust2", "trust3"],
+      "settings": {
+        "layout": "full"
+      }
+    },
+    "brand_intro": {
+      "type": "brand-intro",
+      "blocks": {
+        "m1": { "type": "mini", "settings": { "icon": "clock", "text": "Wenige Minuten täglich" } },
+        "m2": { "type": "mini", "settings": { "icon": "gem", "text": "Hochwertiges Design" } },
+        "m3": { "type": "mini", "settings": { "icon": "home", "text": "Einfach für zuhause" } }
+      },
+      "block_order": ["m1", "m2", "m3"],
+      "settings": { "color_scheme": "bg", "media_position": "right" }
+    },
+    "application_areas": {
+      "type": "application-areas",
+      "blocks": {
+        "c1": { "type": "card", "settings": { "icon": "glow", "title": "Hautbild & Glow", "text": "Als Teil deiner Pflegeroutine kann Lunova dir helfen, deiner Haut einen gepflegten, frischen Glow zu verleihen.", "link_label": "Mehr erfahren", "link": "/pages/hautbild-glow" } },
+        "c2": { "type": "card", "settings": { "icon": "refresh", "title": "Anti-Aging Routine", "text": "Integriere Rotlicht sanft in deine tägliche Beauty-Routine – für ein bewusstes Hautpflege-Ritual zuhause.", "link_label": "Mehr erfahren", "link": "/pages/anti-aging-routine" } },
+        "c3": { "type": "card", "settings": { "icon": "leaf", "title": "Regeneration", "text": "Ideal nach langen Tagen, Sport oder Belastung – für wohltuende Wärme und entspannte Momente.", "link_label": "Mehr erfahren", "link": "/pages/regeneration" } },
+        "c4": { "type": "card", "settings": { "icon": "lotus", "title": "Entspannung", "text": "Schaffe dir zuhause einen ruhigen Wellness-Moment, der Körper und Geist herunterfahren lässt.", "link_label": "Mehr erfahren", "link": "/pages/entspannung" } },
+        "c5": { "type": "card", "settings": { "icon": "moon", "title": "Schlaf & Erholung", "text": "Eine ruhige Abendroutine kann dir helfen, bewusster abzuschalten und entspannter in den Abend zu starten.", "link_label": "Mehr erfahren", "link": "/pages/schlaf-erholung" } },
+        "c6": { "type": "card", "settings": { "icon": "spa", "title": "Home-Spa", "text": "Erlebe ein hochwertiges Spa-Gefühl, ohne dein Zuhause zu verlassen.", "link_label": "Mehr erfahren", "link": "/pages/home-spa" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4", "c5", "c6"],
+      "settings": { "color_scheme": "surface" }
+    },
+    "product_categories": {
+      "type": "product-categories",
+      "blocks": {
+        "k1": { "type": "category", "settings": { "title": "Rotlicht Masken", "text": "Für deine tägliche Beauty- und Anti-Aging-Routine.", "link": "/collections/rotlicht-masken" } },
+        "k2": { "type": "category", "settings": { "title": "Rotlicht Panels", "text": "Für größere Körperbereiche und flexible Wellness-Anwendungen zuhause.", "link": "/collections/rotlicht-panels" } },
+        "k3": { "type": "category", "settings": { "title": "Glow Tools", "text": "Kompakte Beauty-Geräte für gezielte Anwendungen.", "link": "/collections/glow-tools" } },
+        "k4": { "type": "category", "settings": { "title": "Recovery & Wellness", "text": "Für Entspannung, Regeneration und wohltuende Routinen.", "link": "/collections/recovery-wellness" } },
+        "k5": { "type": "category", "settings": { "title": "Zubehör", "text": "Alles, was dein Lunova Ritual ergänzt.", "link": "/collections/zubehoer" } }
+      },
+      "block_order": ["k1", "k2", "k3", "k4", "k5"],
+      "settings": { "color_scheme": "bg", "layout": "bento" }
+    },
+    "featured_products": {
+      "type": "featured-products",
+      "blocks": {
+        "p1": { "type": "product", "settings": { "title": "Lunova FaceMask Pro", "benefit": "Rotlicht-Maske für deine Beauty-Routine", "price": "279 €", "compare_price": "329 €", "badge": "Beliebt", "rating": 4.9, "rating_count": "128" } },
+        "p2": { "type": "product", "settings": { "title": "Lunova Glow Wand", "benefit": "Kompaktes Tool für gezielte Anwendungen", "price": "129 €", "rating": 4.7, "rating_count": "86" } },
+        "p3": { "type": "product", "settings": { "title": "Lunova RedLight Panel Mini", "benefit": "Flexibles Panel für zuhause", "price": "199 €", "rating": 4.8, "rating_count": "64" } },
+        "p4": { "type": "product", "settings": { "title": "Lunova RedLight Panel Home", "benefit": "Für größere Körperbereiche", "price": "449 €", "compare_price": "499 €", "rating": 4.9, "rating_count": "52" } },
+        "p5": { "type": "product", "settings": { "title": "Lunova Recovery Pad", "benefit": "Wohltuende Wärme nach dem Training", "price": "159 €", "rating": 4.7, "rating_count": "41" } },
+        "p6": { "type": "product", "settings": { "title": "Lunova EyeGlow", "benefit": "Sanfte Anwendung für die Augenpartie", "price": "99 €", "rating": 4.6, "rating_count": "37" } },
+        "p7": { "type": "product", "settings": { "title": "Lunova BodyLight", "benefit": "Großflächige Wellness-Anwendung", "price": "549 €", "rating": 4.9, "rating_count": "29" } },
+        "p8": { "type": "product", "settings": { "title": "Lunova SkinCare Set", "benefit": "Dein komplettes Glow-Ritual", "price": "189 €", "compare_price": "219 €", "badge": "Set", "rating": 4.8, "rating_count": "73" } }
+      },
+      "block_order": ["p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8"],
+      "settings": { "color_scheme": "sand" }
+    },
+    "technology": {
+      "type": "technology",
+      "blocks": {
+        "t1": { "type": "card", "settings": { "title": "Rotlicht", "text": "Beliebt in modernen Beauty- und Wellness-Routinen – für gezielte Anwendungen im Alltag." } },
+        "t2": { "type": "card", "settings": { "title": "Nahinfrarot", "text": "Für wohltuende Wärme und Anwendungen, die sich besonders entspannend anfühlen." } },
+        "t3": { "type": "card", "settings": { "title": "Einfache Anwendung", "text": "Wenige Minuten reichen, um Lunova bewusst in deinen Tag zu integrieren." } }
+      },
+      "block_order": ["t1", "t2", "t3"],
+      "settings": { "color_scheme": "ink" }
+    },
+    "why_lunova": {
+      "type": "why-lunova",
+      "settings": { "color_scheme": "bg" }
+    },
+    "routine": {
+      "type": "routine",
+      "blocks": {
+        "r1": { "type": "card", "settings": { "label": "Morgens", "title": "Starte bewusst in den Tag", "text": "Ein kurzer Lichtmoment kann deine Morgenroutine ergänzen und dir ein frisches Gefühl geben." } },
+        "r2": { "type": "card", "settings": { "label": "Abends", "title": "Dein Selfcare-Ritual", "text": "Nutze Lunova als ruhigen Moment nach einem langen Tag." } },
+        "r3": { "type": "card", "settings": { "label": "Nach Sport oder Stress", "title": "Wohltuende Regeneration", "text": "Für Wärme, Entspannung und einen bewussten Reset." } }
+      },
+      "block_order": ["r1", "r2", "r3"],
+      "settings": { "color_scheme": "surface" }
+    },
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "v1": { "type": "review", "settings": { "rating": 5, "quote": "Ich nutze Lunova abends nach meiner Hautpflege. Es fühlt sich einfach hochwertig und entspannend an.", "name": "Marie K." } },
+        "v2": { "type": "review", "settings": { "rating": 5, "quote": "Das Gerät sieht super edel aus und passt perfekt in meine Routine.", "name": "Sophie L." } },
+        "v3": { "type": "review", "settings": { "rating": 5, "quote": "Ich liebe diesen kleinen Home-Spa-Moment am Abend. Es fühlt sich an, als würde ich mir bewusst Zeit für mich nehmen.", "name": "Lena R." } },
+        "v4": { "type": "review", "settings": { "rating": 4.5, "quote": "Die Anwendung ist unkompliziert und macht meine Routine viel angenehmer.", "name": "Johanna B." } },
+        "v5": { "type": "review", "settings": { "rating": 5, "quote": "Hochwertige Verarbeitung und ein schönes Ritual für zwischendurch.", "name": "Carla M." } }
+      },
+      "block_order": ["v1", "v2", "v3", "v4", "v5"],
+      "settings": { "color_scheme": "sand" }
+    },
+    "trust_pillars": {
+      "type": "trust-pillars",
+      "blocks": {
+        "q1": { "type": "pillar", "settings": { "icon": "sparkle", "title": "Durchdachte Anwendung", "text": "Einfach in den Alltag integrierbar – für ein Ritual, das sich leicht anfühlt." } },
+        "q2": { "type": "pillar", "settings": { "icon": "gem", "title": "Hochwertige Verarbeitung", "text": "Materialien und Design, die sich premium anfühlen und gut aussehen." } },
+        "q3": { "type": "pillar", "settings": { "icon": "feather", "title": "Für moderne Selfcare-Routinen", "text": "Entwickelt für bewusste Beauty- und Wellness-Momente zuhause." } },
+        "q4": { "type": "pillar", "settings": { "icon": "headset", "title": "Persönlicher Support", "text": "Ein Team, das dir bei Fragen rund um deine Routine zur Seite steht." } }
+      },
+      "block_order": ["q1", "q2", "q3", "q4"],
+      "settings": { "color_scheme": "surface" }
+    },
+    "press": {
+      "type": "press",
+      "blocks": {
+        "l1": { "type": "logo", "settings": { "name": "Logo Platzhalter" } },
+        "l2": { "type": "logo", "settings": { "name": "Logo Platzhalter" } },
+        "l3": { "type": "logo", "settings": { "name": "Logo Platzhalter" } },
+        "l4": { "type": "logo", "settings": { "name": "Logo Platzhalter" } }
+      },
+      "block_order": ["l1", "l2", "l3", "l4"],
+      "settings": { "enabled": false }
+    },
+    "before_after": {
+      "type": "before-after",
+      "settings": { "color_scheme": "surface", "media_position": "right" }
+    },
+    "blog_posts": {
+      "type": "blog-posts",
+      "blocks": {
+        "b1": { "type": "post", "settings": { "category": "Grundlagen", "title": "Was ist Rotlicht-Wellness?", "excerpt": "Ein ruhiger Einstieg in das Thema Rotlicht als Teil moderner Selfcare." } },
+        "b2": { "type": "post", "settings": { "category": "Routine", "title": "So integrierst du Lunova in deine Abendroutine", "excerpt": "Kleine Schritte für ein bewusstes Ritual am Abend." } },
+        "b3": { "type": "post", "settings": { "category": "Hautpflege", "title": "Rotlicht und Hautpflege: Was du wissen solltest", "excerpt": "Wie Rotlicht und deine Skincare zusammenspielen können." } }
+      },
+      "block_order": ["b1", "b2", "b3"],
+      "settings": { "color_scheme": "bg" }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "f1": { "type": "item", "settings": { "question": "Wie oft sollte ich Lunova verwenden?", "answer": "<p>Die Anwendung hängt vom jeweiligen Produkt und deiner Routine ab. Starte mit kurzen Anwendungen und orientiere dich an den Produkthinweisen.</p>" } },
+        "f2": { "type": "item", "settings": { "question": "Ist Lunova für zuhause geeignet?", "answer": "<p>Ja, Lunova ist für eine einfache Anwendung zuhause konzipiert. Bitte beachte immer die Hinweise in der Bedienungsanleitung.</p>" } },
+        "f3": { "type": "item", "settings": { "question": "Kann ich Lunova mit meiner Skincare kombinieren?", "answer": "<p>Ja, Lunova kann Teil deiner Beauty-Routine sein. Achte darauf, deine Haut vor der Anwendung zu reinigen und verwende Produkte so, wie es für deine Haut angenehm ist.</p>" } },
+        "f4": { "type": "item", "settings": { "question": "Wann sehe ich erste Veränderungen?", "answer": "<p>Jede Haut und jeder Körper reagiert individuell. Lunova ist als langfristiges Wellness- und Beauty-Ritual gedacht, nicht als kurzfristiges Wunderversprechen.</p>" } },
+        "f5": { "type": "item", "settings": { "question": "Wie lange dauert eine Anwendung?", "answer": "<p>Je nach Produkt und Routine reichen oft wenige Minuten. Die genaue Empfehlung findest du beim jeweiligen Produkt.</p>" } },
+        "f6": { "type": "item", "settings": { "question": "Gibt es eine Garantie?", "answer": "<p>Diese Information pflegst du bitte hier ein, sobald deine Garantiebedingungen feststehen.</p>" } },
+        "f7": { "type": "item", "settings": { "question": "Wie funktioniert der Versand?", "answer": "<p>Versandinformationen kannst du hier hinterlegen und an deine echten Lunova-Bedingungen anpassen.</p>" } },
+        "f8": { "type": "item", "settings": { "question": "Kann ich Lunova zurückgeben?", "answer": "<p>Rückgabeinformationen kannst du hier hinterlegen und an deine echten Lunova-Richtlinien anpassen.</p>" } }
+      },
+      "block_order": ["f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8"],
+      "settings": { "color_scheme": "sand" }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": { "style": "ink" }
+    }
+  },
+  "order": [
+    "hero",
+    "brand_intro",
+    "application_areas",
+    "product_categories",
+    "featured_products",
+    "technology",
+    "why_lunova",
+    "routine",
+    "reviews",
+    "trust_pillars",
+    "press",
+    "before_after",
+    "blog_posts",
+    "faq",
+    "newsletter"
+  ]
+}

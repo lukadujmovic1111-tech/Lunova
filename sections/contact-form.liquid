@@ -1,0 +1,50 @@
+<section class="section">
+  <div class="page-width">
+    <div class="media-text">
+      <div class="media-text__body reveal">
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<div class="rte section__lead">{{ section.settings.text }}</div>{%- endif -%}
+        <div style="margin-top:1.75rem;display:flex;flex-direction:column;gap:1rem;">
+          {%- if section.settings.email != blank -%}<a class="trust-item" href="mailto:{{ section.settings.email }}"><span class="trust-item__icon">{% render 'icon', icon: 'mail' %}</span>{{ section.settings.email }}</a>{%- endif -%}
+          {%- if section.settings.phone != blank -%}<a class="trust-item" href="tel:{{ section.settings.phone | remove: ' ' }}"><span class="trust-item__icon">{% render 'icon', icon: 'phone' %}</span>{{ section.settings.phone }}</a>{%- endif -%}
+          {%- if section.settings.address != blank -%}<span class="trust-item"><span class="trust-item__icon">{% render 'icon', icon: 'map-pin' %}</span>{{ section.settings.address }}</span>{%- endif -%}
+        </div>
+      </div>
+
+      <div class="reveal reveal--delay-1">
+        <div class="cart-summary-card" style="background:var(--color-surface);border:1px solid var(--color-border);">
+          {%- form 'contact', class: 'contact-form' -%}
+            {%- if form.posted_successfully? -%}
+              <p class="form-status form-status--success">{{ 'templates.contact.form.post_success' | t }}</p>
+            {%- elsif form.errors -%}
+              <p class="form-status" style="color:var(--color-accent);">{{ form.errors | default_errors }}</p>
+            {%- endif -%}
+            <div style="display:flex;flex-direction:column;gap:1rem;">
+              <div class="field"><label class="field__label" for="cName">{{ 'templates.contact.form.name' | t }}</label><input class="input" type="text" id="cName" name="contact[name]" value="{{ form.name }}"></div>
+              <div class="field"><label class="field__label" for="cEmail">{{ 'templates.contact.form.email' | t }}</label><input class="input" type="email" id="cEmail" name="contact[email]" value="{{ form.email }}" required></div>
+              <div class="field"><label class="field__label" for="cPhone">{{ 'templates.contact.form.phone' | t }}</label><input class="input" type="tel" id="cPhone" name="contact[phone]" value="{{ form.phone }}"></div>
+              <div class="field"><label class="field__label" for="cMsg">{{ 'templates.contact.form.message' | t }}</label><textarea class="textarea" id="cMsg" name="contact[body]" required>{{ form.body }}</textarea></div>
+              <button type="submit" class="btn btn--block">{{ 'templates.contact.form.send' | t }}</button>
+            </div>
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kontaktformular",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "Kontakt" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Sprich mit dem Lunova Team" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Du hast Fragen zu deiner Routine oder einem Produkt? Wir helfen dir gern weiter.</p>" },
+    { "type": "text", "id": "email", "label": "E-Mail" },
+    { "type": "text", "id": "phone", "label": "Telefon" },
+    { "type": "text", "id": "address", "label": "Adresse" }
+  ],
+  "presets": [ { "name": "Kontaktformular" } ]
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+{%- comment -%} Params: s (settings), on_media (bool) {%- endcomment -%}
+{%- if s.button1_label != blank or s.button2_label != blank -%}
+  <div class="hero__cta">
+    {%- if s.button1_label != blank -%}
+      <a href="{{ s.button1_link | default: routes.all_products_collection_url }}" class="btn btn--accent btn--lg">{{ s.button1_label }}</a>
+    {%- endif -%}
+    {%- if s.button2_label != blank -%}
+      <a href="{{ s.button2_link | default: '#' }}" class="btn btn--lg {% if on_media %}btn--on-ink-outline{% else %}btn--outline{% endif %}">{{ s.button2_label }}</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

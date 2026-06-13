@@ -1,0 +1,48 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "ben1": { "type": "benefit", "settings": { "icon": "clock", "text": "Einfache Anwendung" } },
+        "ben2": { "type": "benefit", "settings": { "icon": "sparkle", "text": "Für deine Beauty-Routine" } },
+        "ben3": { "type": "benefit", "settings": { "icon": "glow", "text": "Wohltuendes Licht" } },
+        "ben4": { "type": "benefit", "settings": { "icon": "gem", "text": "Premium Design" } },
+        "ben5": { "type": "benefit", "settings": { "icon": "home", "text": "Für zuhause" } },
+        "tr1": { "type": "trust", "settings": { "icon": "lock", "text": "Sichere Bezahlung" } },
+        "tr2": { "type": "trust", "settings": { "icon": "truck", "text": "Versand & Lieferung" } },
+        "tr3": { "type": "trust", "settings": { "icon": "refresh", "text": "Einfache Rückgabe" } },
+        "acc1": { "type": "accordion", "settings": { "title": "Anwendung", "content": "<p>Beschreibe hier die Anwendung deines Produkts – Schritt für Schritt und in ruhiger, hochwertiger Sprache.</p>", "open": true } },
+        "acc2": { "type": "accordion", "settings": { "title": "Technologie", "content": "<p>Hier kannst du die technischen Details und belegbaren Eigenschaften deines Produkts beschreiben.</p>" } },
+        "acc3": { "type": "accordion", "settings": { "title": "Lieferumfang", "content": "<p>Liste hier auf, was im Lieferumfang enthalten ist.</p>" } },
+        "acc4": { "type": "accordion", "settings": { "title": "Versand & Rückgabe", "content": "<p>Hinterlege hier deine echten Versand- und Rückgabebedingungen.</p>" } }
+      },
+      "block_order": ["ben1", "ben2", "ben3", "ben4", "ben5", "tr1", "tr2", "tr3", "acc1", "acc2", "acc3", "acc4"],
+      "settings": { "show_dynamic_checkout": true }
+    },
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "v1": { "type": "review", "settings": { "rating": 5, "quote": "Fühlt sich hochwertig an und passt perfekt in meine Abendroutine.", "name": "Marie K." } },
+        "v2": { "type": "review", "settings": { "rating": 5, "quote": "Schönes Design und unkomplizierte Anwendung.", "name": "Sophie L." } },
+        "v3": { "type": "review", "settings": { "rating": 4.5, "quote": "Mein kleiner Home-Spa-Moment für zwischendurch.", "name": "Lena R." } }
+      },
+      "block_order": ["v1", "v2", "v3"],
+      "settings": { "color_scheme": "sand", "heading": "Das sagen Kundinnen" }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "f1": { "type": "item", "settings": { "question": "Wie wende ich das Produkt an?", "answer": "<p>Orientiere dich an den Hinweisen in der Bedienungsanleitung und starte mit kurzen Anwendungen.</p>" } },
+        "f2": { "type": "item", "settings": { "question": "Wie oft sollte ich es nutzen?", "answer": "<p>Das hängt von deiner Routine ab. Eine regelmäßige, ruhige Anwendung passt am besten zur Idee von Lunova.</p>" } },
+        "f3": { "type": "item", "settings": { "question": "Ist es für zuhause geeignet?", "answer": "<p>Ja, alle Lunova Produkte sind für eine einfache Anwendung zuhause gedacht.</p>" } }
+      },
+      "block_order": ["f1", "f2", "f3"],
+      "settings": { "color_scheme": "bg", "heading": "Häufige Fragen zum Produkt", "eyebrow": "FAQ" }
+    },
+    "related": {
+      "type": "related-products",
+      "settings": { "color_scheme": "surface" }
+    }
+  },
+  "order": ["main", "reviews", "faq", "related"]
+}

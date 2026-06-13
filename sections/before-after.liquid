@@ -1,0 +1,66 @@
+{%- liquid
+  case section.settings.color_scheme
+    when 'surface' then assign sc = 'section--surface'
+    when 'sand' then assign sc = 'section--sand'
+    when 'ink' then assign sc = 'section--ink'
+    else assign sc = ''
+  endcase
+  assign reverse = ''
+  if section.settings.media_position == 'left'
+    assign reverse = 'media-text--reverse'
+  endif
+-%}
+
+<section class="section {{ sc }}">
+  <div class="page-width">
+    <div class="media-text {{ reverse }}">
+      <div class="media-text__body reveal">
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<div class="rte section__lead">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.settings.note != blank -%}<p class="text-muted" style="font-size:0.85rem;margin-top:1.25rem;">{{ section.settings.note }}</p>{%- endif -%}
+      </div>
+
+      <div class="reveal reveal--delay-1">
+        <div class="beforeafter" data-beforeafter style="--pos:50%;">
+          <div class="beforeafter__img beforeafter__before">
+            {%- if section.settings.image_before != blank -%}
+              {{ section.settings.image_before | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500,800,1200', alt: 'Vorher' }}
+            {%- else -%}{% render 'placeholder' %}{%- endif -%}
+          </div>
+          <div class="beforeafter__img beforeafter__after">
+            {%- if section.settings.image_after != blank -%}
+              {{ section.settings.image_after | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500,800,1200', alt: 'Nachher' }}
+            {%- else -%}{% render 'placeholder' %}{%- endif -%}
+          </div>
+          <span class="beforeafter__label beforeafter__label--before">{{ section.settings.label_before | default: 'Vorher' }}</span>
+          <span class="beforeafter__label beforeafter__label--after">{{ section.settings.label_after | default: 'Nachher' }}</span>
+          <span class="beforeafter__handle" aria-hidden="true"></span>
+          <input type="range" class="beforeafter__range" min="0" max="100" value="50" aria-label="Vorher-Nachher-Vergleich">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Vorher / Nachher",
+  "tag": "section",
+  "settings": [
+    { "type": "paragraph", "content": "Nur echte, freigegebene Bilder verwenden. Keine garantierten Ergebnisse darstellen." },
+    { "type": "select", "id": "color_scheme", "label": "Farbschema", "default": "surface", "options": [ { "value": "bg", "label": "Cream" }, { "value": "surface", "label": "Weiß" }, { "value": "sand", "label": "Sand" }, { "value": "ink", "label": "Dunkel" } ] },
+    { "type": "select", "id": "media_position", "label": "Position der Grafik", "default": "right", "options": [ { "value": "left", "label": "Links" }, { "value": "right", "label": "Rechts" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "Individuell" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Routinen, die man spürt." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Jede Haut und jeder Körper ist individuell. Lunova ist dafür gemacht, deine bestehende Beauty- und Wellness-Routine hochwertig zu ergänzen.</p>" },
+    { "type": "text", "id": "note", "label": "Hinweis (rechtlich)", "default": "Darstellung dient der Veranschaulichung. Ergebnisse können individuell variieren." },
+    { "type": "header", "content": "Bilder" },
+    { "type": "image_picker", "id": "image_before", "label": "Bild „Vorher“" },
+    { "type": "image_picker", "id": "image_after", "label": "Bild „Nachher“" },
+    { "type": "text", "id": "label_before", "label": "Label links", "default": "Vorher" },
+    { "type": "text", "id": "label_after", "label": "Label rechts", "default": "Nachher" }
+  ],
+  "presets": [ { "name": "Vorher / Nachher" } ]
+}
+{% endschema %}
