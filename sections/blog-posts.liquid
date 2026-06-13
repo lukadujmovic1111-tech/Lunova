@@ -1,0 +1,97 @@
+{%- liquid
+  case section.settings.color_scheme
+    when 'surface' then assign sc = 'section--surface'
+    when 'sand' then assign sc = 'section--sand'
+    when 'ink' then assign sc = 'section--ink'
+    else assign sc = ''
+  endcase
+  assign blog = blogs[section.settings.blog]
+  assign use_blog = false
+  if blog != blank and blog.articles_count > 0
+    assign use_blog = true
+  endif
+-%}
+
+<section class="section {{ sc }}">
+  <div class="page-width">
+    <div class="section__header section__header--split">
+      <div class="section__intro">
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2 class="reveal">{{ section.settings.heading }}</h2>
+        {%- if section.settings.subheading != blank -%}<p class="section__lead reveal reveal--delay-1">{{ section.settings.subheading }}</p>{%- endif -%}
+      </div>
+      {%- if section.settings.button_label != blank -%}
+        <a href="{{ section.settings.button_link | default: blog.url | default: '#' }}" class="btn btn--outline hide-mobile">{{ section.settings.button_label }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="grid grid--3">
+      {%- if use_blog -%}
+        {%- for article in blog.articles limit: 3 -%}
+          <article class="article-card reveal reveal--delay-{{ forloop.index }}">
+            <a class="article-card__media" href="{{ article.url }}">
+              {%- if article.image -%}{{ article.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(min-width:990px) 33vw, 100vw', alt: article.title }}
+              {%- else -%}{% render 'placeholder' %}{%- endif -%}
+            </a>
+            {%- if article.tags.size > 0 -%}<span class="article-card__cat">{{ article.tags.first }}</span>{%- endif -%}
+            <h3 class="article-card__title"><a href="{{ article.url }}">{{ article.title }}</a></h3>
+            <p class="article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 22 }}</p>
+            <div class="article-card__foot"><a class="link-arrow" href="{{ article.url }}">{{ 'blogs.article.read_more' | t }} {% render 'icon', icon: 'arrow-right' %}</a></div>
+          </article>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for block in section.blocks -%}
+          <article class="article-card reveal reveal--delay-{{ forloop.index }}" {{ block.shopify_attributes }}>
+            <a class="article-card__media" href="{{ block.settings.link | default: '#' }}">
+              {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(min-width:990px) 33vw, 100vw', alt: block.settings.title }}
+              {%- else -%}{% render 'placeholder' %}{%- endif -%}
+            </a>
+            {%- if block.settings.category != blank -%}<span class="article-card__cat">{{ block.settings.category }}</span>{%- endif -%}
+            <h3 class="article-card__title"><a href="{{ block.settings.link | default: '#' }}">{{ block.settings.title }}</a></h3>
+            {%- if block.settings.excerpt != blank -%}<p class="article-card__excerpt">{{ block.settings.excerpt }}</p>{%- endif -%}
+            <div class="article-card__foot"><a class="link-arrow" href="{{ block.settings.link | default: '#' }}">{{ 'blogs.article.read_more' | t }} {% render 'icon', icon: 'arrow-right' %}</a></div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog / Wissen",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "Farbschema", "default": "bg", "options": [ { "value": "bg", "label": "Cream" }, { "value": "surface", "label": "Weiß" }, { "value": "sand", "label": "Sand" }, { "value": "ink", "label": "Dunkel" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "Wissen" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Wissen, Anwendung & moderne Beauty-Routinen" },
+    { "type": "textarea", "id": "subheading", "label": "Unterüberschrift" },
+    { "type": "blog", "id": "blog", "label": "Blog", "info": "Wenn gesetzt und mit Artikeln gefüllt, werden echte Artikel angezeigt. Sonst die Platzhalter unten." },
+    { "type": "text", "id": "button_label", "label": "Button — Text", "default": "Zum Journal" },
+    { "type": "url", "id": "button_link", "label": "Button — Link" }
+  ],
+  "blocks": [
+    {
+      "type": "post",
+      "name": "Platzhalter-Artikel",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Bild" },
+        { "type": "text", "id": "category", "label": "Kategorie", "default": "Wissen" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "Artikel-Titel" },
+        { "type": "textarea", "id": "excerpt", "label": "Teaser" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Blog / Wissen",
+      "blocks": [
+        { "type": "post", "settings": { "category": "Grundlagen", "title": "Was ist Rotlicht-Wellness?", "excerpt": "Ein ruhiger Einstieg in das Thema Rotlicht als Teil moderner Selfcare." } },
+        { "type": "post", "settings": { "category": "Routine", "title": "So integrierst du Lunova in deine Abendroutine", "excerpt": "Kleine Schritte für ein bewusstes Ritual am Abend." } },
+        { "type": "post", "settings": { "category": "Hautpflege", "title": "Rotlicht und Hautpflege: Was du wissen solltest", "excerpt": "Wie Rotlicht und deine Skincare zusammenspielen können." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

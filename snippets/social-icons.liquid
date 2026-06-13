@@ -1,0 +1,16 @@
+{%- comment -%} Renders social links from theme settings. Params: class {%- endcomment -%}
+{%- if settings.social_instagram_link != blank -%}
+  <a href="{{ settings.social_instagram_link }}" class="{{ class }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.instagram' | t }}">{% render 'icon', icon: 'instagram' %}</a>
+{%- endif -%}
+{%- if settings.social_facebook_link != blank -%}
+  <a href="{{ settings.social_facebook_link }}" class="{{ class }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.facebook' | t }}">{% render 'icon', icon: 'facebook' %}</a>
+{%- endif -%}
+{%- if settings.social_youtube_link != blank -%}
+  <a href="{{ settings.social_youtube_link }}" class="{{ class }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.youtube' | t }}">{% render 'icon', icon: 'youtube' %}</a>
+{%- endif -%}
+{%- if settings.social_tiktok_link != blank -%}
+  <a href="{{ settings.social_tiktok_link }}" class="{{ class }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.tiktok' | t }}">{% render 'icon', icon: 'tiktok' %}</a>
+{%- endif -%}
+{%- if settings.social_pinterest_link != blank -%}
+  <a href="{{ settings.social_pinterest_link }}" class="{{ class }}" target="_blank" rel="noopener" aria-label="{{ 'general.social.pinterest' | t }}">{% render 'icon', icon: 'pinterest' %}</a>
+{%- endif -%}

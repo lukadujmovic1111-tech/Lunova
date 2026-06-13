@@ -1,0 +1,77 @@
+{%- liquid
+  case section.settings.color_scheme
+    when 'surface' then assign sc = 'section--surface'
+    when 'sand' then assign sc = 'section--sand'
+    when 'ink' then assign sc = 'section--ink'
+    else assign sc = ''
+  endcase
+-%}
+
+<section class="section {{ sc }}">
+  <div class="page-width">
+    <div class="section__header section__header--center">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow eyebrow--center">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="reveal">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}<p class="section__lead mx-auto reveal reveal--delay-1">{{ section.settings.subheading }}</p>{%- endif -%}
+    </div>
+
+    <div class="grid grid--3">
+      {%- for block in section.blocks -%}
+        {%- assign rlink = block.settings.link | default: section.settings.button_link | default: '#' -%}
+        <a class="cat-card cat-card--tall {% unless block.settings.image %}cat-card--placeholder{% endunless %} reveal reveal--delay-{{ forloop.index }}" href="{{ rlink }}" {{ block.shopify_attributes }}>
+          <div class="cat-card__media">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', widths: '400,600,800', sizes: '(min-width:990px) 33vw, 100vw', alt: block.settings.title }}
+            {%- else -%}
+              {% render 'placeholder' %}
+            {%- endif -%}
+          </div>
+          <div class="cat-card__body">
+            {%- if block.settings.label != blank -%}<span class="cat-card__label">{{ block.settings.label }}</span>{%- endif -%}
+            <h3 class="cat-card__title">{{ block.settings.title }}</h3>
+            {%- if block.settings.text != blank -%}<p class="cat-card__text">{{ block.settings.text }}</p>{%- endif -%}
+            <span class="cat-card__cta">{{ section.settings.card_cta | default: 'Routine entdecken' }} {% render 'icon', icon: 'arrow-right' %}</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Tagesroutine",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "Farbschema", "default": "bg", "options": [ { "value": "bg", "label": "Cream" }, { "value": "surface", "label": "Weiß" }, { "value": "sand", "label": "Sand" }, { "value": "ink", "label": "Dunkel" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "Deine Routine" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Rotlicht für jede Phase deines Tages" },
+    { "type": "textarea", "id": "subheading", "label": "Unterüberschrift", "default": "Kleine Rituale, die sich nahtlos in deinen Tag einfügen." },
+    { "type": "text", "id": "card_cta", "label": "Karten-Button-Text", "default": "Routine entdecken" },
+    { "type": "url", "id": "button_link", "label": "Standard-Link der Karten" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Routine-Karte",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Bild" },
+        { "type": "text", "id": "label", "label": "Label (z. B. Morgens)", "default": "Morgens" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "Titel" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Beschreibung" },
+        { "type": "url", "id": "link", "label": "Link (optional)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tagesroutine",
+      "blocks": [
+        { "type": "card", "settings": { "label": "Morgens", "title": "Starte bewusst in den Tag", "text": "Ein kurzer Lichtmoment kann deine Morgenroutine ergänzen und dir ein frisches Gefühl geben." } },
+        { "type": "card", "settings": { "label": "Abends", "title": "Dein Selfcare-Ritual", "text": "Nutze Lunova als ruhigen Moment nach einem langen Tag." } },
+        { "type": "card", "settings": { "label": "Nach Sport oder Stress", "title": "Wohltuende Regeneration", "text": "Für Wärme, Entspannung und einen bewussten Reset." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

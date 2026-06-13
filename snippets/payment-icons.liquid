@@ -1,0 +1,8 @@
+{%- comment -%} Renders the store's enabled payment provider icons. {%- endcomment -%}
+{%- if shop.enabled_payment_types.size > 0 -%}
+  <div class="footer__payments" role="list" aria-label="Zahlungsarten">
+    {%- for type in shop.enabled_payment_types -%}
+      <span class="footer__payment" role="listitem">{{ type | payment_type_svg_tag: class: 'icon-payment' }}</span>
+    {%- endfor -%}
+  </div>
+{%- endif -%}

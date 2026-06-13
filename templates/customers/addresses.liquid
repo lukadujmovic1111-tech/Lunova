@@ -1,0 +1,58 @@
+<div class="page-width section">
+  <div class="section__header section__header--split">
+    <div class="section__intro">
+      <a class="link-arrow" href="{{ routes.account_url }}" style="margin-bottom:0.75rem;">{% render 'icon', icon: 'arrow-left' %} {{ 'customer.account.return' | t }}</a>
+      <h1>Adressen</h1>
+    </div>
+  </div>
+
+  <details class="product-accordion" style="border-top:none;margin-bottom:2rem;">
+    <summary style="font-weight:var(--font-body-weight-bold);">Neue Adresse hinzufügen <span class="faq__icon">{% render 'icon', icon: 'plus' %}</span></summary>
+    <div class="product-accordion__panel">
+      {%- form 'customer_address', customer.new_address -%}
+        <div class="grid grid--2" style="gap:1rem;">
+          <input class="input" type="text" name="address[first_name]" placeholder="Vorname" value="{{ form.first_name }}">
+          <input class="input" type="text" name="address[last_name]" placeholder="Nachname" value="{{ form.last_name }}">
+          <input class="input" type="text" name="address[company]" placeholder="Firma (optional)" value="{{ form.company }}">
+          <input class="input" type="text" name="address[phone]" placeholder="Telefon" value="{{ form.phone }}">
+          <input class="input" type="text" name="address[address1]" placeholder="Straße und Hausnummer" value="{{ form.address1 }}">
+          <input class="input" type="text" name="address[address2]" placeholder="Adresszusatz" value="{{ form.address2 }}">
+          <input class="input" type="text" name="address[zip]" placeholder="PLZ" value="{{ form.zip }}">
+          <input class="input" type="text" name="address[city]" placeholder="Stadt" value="{{ form.city }}">
+          <input class="input" type="text" name="address[province]" placeholder="Bundesland (optional)" value="{{ form.province }}">
+          <select class="select" name="address[country]">{{ all_country_option_tags }}</select>
+        </div>
+        <button type="submit" class="btn" style="margin-top:1rem;">Adresse speichern</button>
+      {%- endform -%}
+    </div>
+  </details>
+
+  {%- paginate customer.addresses by 6 -%}
+    <div class="grid grid--2">
+      {%- for address in customer.addresses -%}
+        <div class="cart-summary-card">
+          {{ address | format_address }}
+          <div style="display:flex;gap:0.75rem;margin-top:1rem;">
+            <details class="product-accordion" style="border:none;flex:1;">
+              <summary class="btn btn--outline btn--sm" style="display:inline-flex;">Bearbeiten</summary>
+              <div class="product-accordion__panel">
+                {%- form 'customer_address', address -%}
+                  <div style="display:flex;flex-direction:column;gap:0.75rem;">
+                    <input class="input" type="text" name="address[first_name]" value="{{ address.first_name }}" placeholder="Vorname">
+                    <input class="input" type="text" name="address[last_name]" value="{{ address.last_name }}" placeholder="Nachname">
+                    <input class="input" type="text" name="address[address1]" value="{{ address.address1 }}" placeholder="Straße">
+                    <input class="input" type="text" name="address[zip]" value="{{ address.zip }}" placeholder="PLZ">
+                    <input class="input" type="text" name="address[city]" value="{{ address.city }}" placeholder="Stadt">
+                    <select class="select" name="address[country]" data-default="{{ address.country }}">{{ all_country_option_tags }}</select>
+                  </div>
+                  <button type="submit" class="btn btn--sm" style="margin-top:0.75rem;">Speichern</button>
+                {%- endform -%}
+              </div>
+            </details>
+            <form method="post" action="{{ address.url }}"><input type="hidden" name="_method" value="delete"><button type="submit" class="btn btn--ghost btn--sm">Löschen</button></form>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  {%- endpaginate -%}
+</div>

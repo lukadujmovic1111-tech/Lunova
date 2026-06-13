@@ -1,0 +1,101 @@
+{%- liquid
+  case section.settings.color_scheme
+    when 'surface' then assign sc = 'section--surface'
+    when 'sand' then assign sc = 'section--sand'
+    when 'ink' then assign sc = 'section--ink'
+    else assign sc = ''
+  endcase
+  assign sp = section.settings.summary_score | times: 1.0 | divided_by: 5.0 | times: 100
+-%}
+
+<section class="section {{ sc }}">
+  <div class="page-width">
+    <div class="section__header section__header--split">
+      <div class="section__intro">
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2 class="reveal">{{ section.settings.heading }}</h2>
+        {%- if section.settings.show_summary -%}
+          <div class="reviews-summary reveal reveal--delay-1" style="margin-top:1rem;">
+            <span class="reviews-summary__score">{{ section.settings.summary_score }}</span>
+            <span>
+              <span class="rating__stars" style="--p: {{ sp }}%"></span>
+              <span class="text-muted" style="display:block;font-size:0.85rem;">{{ section.settings.summary_text }}</span>
+            </span>
+          </div>
+        {%- endif -%}
+      </div>
+      <div class="slider-nav" aria-hidden="true">
+        <button type="button" data-slider-prev aria-label="{{ 'accessibility.previous' | t }}">{% render 'icon', icon: 'arrow-left' %}</button>
+        <button type="button" data-slider-next aria-label="{{ 'accessibility.next' | t }}">{% render 'icon', icon: 'arrow-right' %}</button>
+      </div>
+    </div>
+
+    <div class="slider-wrap" data-slider>
+      <div class="slider">
+        {%- for block in section.blocks -%}
+          {%- assign rp = block.settings.rating | times: 1.0 | divided_by: 5.0 | times: 100 -%}
+          <div class="review-card" {{ block.shopify_attributes }}>
+            <div class="rating"><span class="rating__stars" style="--p: {{ rp }}%"></span></div>
+            <p class="review-card__quote">{{ block.settings.quote }}</p>
+            <div class="review-card__foot">
+              {%- if block.settings.avatar != blank -%}
+                {{ block.settings.avatar | image_url: width: 88 | image_tag: class: 'review-card__avatar', loading: 'lazy', alt: block.settings.name }}
+              {%- else -%}
+                <span class="review-card__avatar">{{ block.settings.name | slice: 0 }}</span>
+              {%- endif -%}
+              <div>
+                <div class="review-card__name">{{ block.settings.name }}</div>
+                <div class="review-card__meta">
+                  {%- if block.settings.product != blank -%}<span>{{ block.settings.product }}</span>{%- endif -%}
+                  {%- if block.settings.verified -%}<span class="review-card__verified">{% render 'icon', icon: 'verified' %} {{ block.settings.verified_label | default: 'Verifiziert' }}</span>{%- endif -%}
+                </div>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Bewertungen",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "Farbschema", "default": "sand", "options": [ { "value": "bg", "label": "Cream" }, { "value": "surface", "label": "Weiß" }, { "value": "sand", "label": "Sand" }, { "value": "ink", "label": "Dunkel" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "Bewertungen" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Das sagen Kundinnen über Lunova" },
+    { "type": "header", "content": "Zusammenfassung (editierbare Platzhalter)" },
+    { "type": "checkbox", "id": "show_summary", "label": "Zusammenfassung anzeigen", "default": true },
+    { "type": "range", "id": "summary_score", "label": "Durchschnittsbewertung", "min": 0, "max": 5, "step": 0.1, "default": 4.9 },
+    { "type": "text", "id": "summary_text", "label": "Hinweistext", "default": "Geliebt von der Lunova Community" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Bewertung",
+      "settings": [
+        { "type": "range", "id": "rating", "label": "Sterne", "min": 1, "max": 5, "step": 0.5, "default": 5 },
+        { "type": "textarea", "id": "quote", "label": "Bewertungstext", "default": "Bewertungstext" },
+        { "type": "image_picker", "id": "avatar", "label": "Avatar (optional)" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Kundin" },
+        { "type": "text", "id": "product", "label": "Produktbezug (optional)" },
+        { "type": "checkbox", "id": "verified", "label": "„Verifiziert“-Label", "default": true },
+        { "type": "text", "id": "verified_label", "label": "Label-Text", "default": "Verifizierter Kauf" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Bewertungen",
+      "blocks": [
+        { "type": "review", "settings": { "rating": 5, "quote": "Ich nutze Lunova abends nach meiner Hautpflege. Es fühlt sich einfach hochwertig und entspannend an.", "name": "Marie K." } },
+        { "type": "review", "settings": { "rating": 5, "quote": "Das Gerät sieht super edel aus und passt perfekt in meine Routine.", "name": "Sophie L." } },
+        { "type": "review", "settings": { "rating": 5, "quote": "Ich liebe diesen kleinen Home-Spa-Moment am Abend. Es fühlt sich an, als würde ich mir bewusst Zeit für mich nehmen.", "name": "Lena R." } },
+        { "type": "review", "settings": { "rating": 4.5, "quote": "Die Anwendung ist unkompliziert und macht meine Routine viel angenehmer.", "name": "Johanna B." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

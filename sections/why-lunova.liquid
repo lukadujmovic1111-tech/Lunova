@@ -1,0 +1,66 @@
+{%- liquid
+  case section.settings.color_scheme
+    when 'surface' then assign sc = 'section--surface'
+    when 'sand' then assign sc = 'section--sand'
+    when 'ink' then assign sc = 'section--ink'
+    else assign sc = ''
+  endcase
+-%}
+
+<section class="section {{ sc }}">
+  <div class="page-width">
+    <div class="section__header section__header--center">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow eyebrow--center">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="reveal">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}<p class="section__lead mx-auto reveal reveal--delay-1">{{ section.settings.subheading }}</p>{%- endif -%}
+    </div>
+
+    <div class="compare">
+      <div class="compare__col compare__col--plain reveal">
+        <div class="compare__head"><h3 class="compare__title">{{ section.settings.left_title }}</h3></div>
+        <div class="compare__list">
+          {%- assign litems = section.settings.left_items | strip | newline_to_br | split: '<br />' -%}
+          {%- for item in litems -%}
+            {%- assign t = item | strip -%}
+            {%- if t != blank -%}
+              <div class="compare__row"><span class="compare__mark">{% render 'icon', icon: 'minus' %}</span><span>{{ t }}</span></div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="compare__col compare__col--brand reveal reveal--delay-1">
+        <div class="compare__head"><h3 class="compare__title">{{ section.settings.right_title }}</h3></div>
+        <div class="compare__list">
+          {%- assign ritems = section.settings.right_items | strip | newline_to_br | split: '<br />' -%}
+          {%- for item in ritems -%}
+            {%- assign t = item | strip -%}
+            {%- if t != blank -%}
+              <div class="compare__row"><span class="compare__mark">{% render 'icon', icon: 'check' %}</span><span>{{ t }}</span></div>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Warum Lunova (Vergleich)",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "Farbschema", "default": "sand", "options": [ { "value": "bg", "label": "Cream" }, { "value": "surface", "label": "Weiß" }, { "value": "sand", "label": "Sand" }, { "value": "ink", "label": "Dunkel" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "Der Unterschied" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Warum Lunova anders ist" },
+    { "type": "textarea", "id": "subheading", "label": "Unterüberschrift", "default": "Ruhig, hochwertig und gemacht für eine Routine, die wirklich in deinen Alltag passt." },
+    { "type": "header", "content": "Linke Spalte" },
+    { "type": "text", "id": "left_title", "label": "Titel links", "default": "Gewöhnliche Beauty-Geräte" },
+    { "type": "textarea", "id": "left_items", "label": "Punkte links", "info": "Ein Punkt pro Zeile.", "default": "Unklare Anwendung\nWenig hochwertiges Design\nKeine echte Routine\nOft schwer in den Alltag integrierbar\nHäufig unruhige Produktpräsentation" },
+    { "type": "header", "content": "Rechte Spalte (Lunova)" },
+    { "type": "text", "id": "right_title", "label": "Titel rechts", "default": "Lunova" },
+    { "type": "textarea", "id": "right_items", "label": "Punkte rechts", "info": "Ein Punkt pro Zeile.", "default": "Einfache tägliche Anwendung\nHochwertiges Home-Spa Gefühl\nCleanes Premium-Design\nFokus auf Beauty, Ruhe und Wohlbefinden\nEntwickelt für moderne Selfcare-Routinen" }
+  ],
+  "presets": [ { "name": "Warum Lunova (Vergleich)" } ]
+}
+{% endschema %}

@@ -1,0 +1,18 @@
+<div class="page-width section">
+  <div class="article-body" style="max-width:480px;">
+    <div class="text-center" style="margin-bottom:2rem;"><h1>{{ 'customer.register.title' | t }}</h1></div>
+    <div class="cart-summary-card" style="background:var(--color-surface);border:1px solid var(--color-border);">
+      {%- form 'create_customer', novalidate: 'novalidate' -%}
+        {%- if form.errors -%}<p class="form-status" style="color:var(--color-accent);">{{ form.errors | default_errors }}</p>{%- endif -%}
+        <div style="display:flex;flex-direction:column;gap:1rem;">
+          <div class="field"><label class="field__label" for="rFirst">{{ 'customer.register.first_name' | t }}</label><input class="input" type="text" id="rFirst" name="customer[first_name]" autocomplete="given-name"></div>
+          <div class="field"><label class="field__label" for="rLast">{{ 'customer.register.last_name' | t }}</label><input class="input" type="text" id="rLast" name="customer[last_name]" autocomplete="family-name"></div>
+          <div class="field"><label class="field__label" for="rEmail">{{ 'customer.register.email' | t }}</label><input class="input" type="email" id="rEmail" name="customer[email]" autocomplete="email" required></div>
+          <div class="field"><label class="field__label" for="rPass">{{ 'customer.register.password' | t }}</label><input class="input" type="password" id="rPass" name="customer[password]" autocomplete="new-password"></div>
+          <button class="btn btn--block" type="submit">{{ 'customer.register.submit' | t }}</button>
+        </div>
+      {%- endform -%}
+    </div>
+    <p class="text-center" style="margin-top:1.5rem;"><a class="link-arrow" href="{{ routes.account_login_url }}">{{ 'customer.login.title' | t }} {% render 'icon', icon: 'arrow-right' %}</a></p>
+  </div>
+</div>

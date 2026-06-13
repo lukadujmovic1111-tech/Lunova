@@ -1,0 +1,48 @@
+<div class="page-width section">
+  <div class="page-hero">
+    <h1>{{ 'templates.search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-modal__form" style="max-width:620px;margin:1.5rem auto 0;">
+      <input type="search" name="q" class="input" value="{{ search.terms | escape }}" placeholder="{{ 'general.search.placeholder' | t }}" aria-label="{{ 'general.search.search' | t }}">
+      <button type="submit" class="btn">{{ 'general.search.search' | t }}</button>
+    </form>
+  </div>
+
+  {%- if search.performed -%}
+    {%- if search.results.size > 0 -%}
+      <p class="text-muted text-center" style="margin-bottom:2rem;">{{ search.results_count }} Ergebnisse für „{{ search.terms }}“</p>
+      {%- paginate search.results by 12 -%}
+        <div class="product-grid">
+          {%- for item in search.results -%}
+            {%- if item.object_type == 'product' -%}
+              <div>{% render 'product-card', product: item %}</div>
+            {%- else -%}
+              <a class="article-card" href="{{ item.url }}">
+                <div class="article-card__media">
+                  {%- if item.image -%}{{ item.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: item.title }}
+                  {%- elsif item.featured_image -%}{{ item.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: item.title }}
+                  {%- else -%}{% render 'placeholder' %}{%- endif -%}
+                </div>
+                <h3 class="article-card__title">{{ item.title }}</h3>
+              </a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if paginate.pages > 1 -%}
+          <nav class="pagination">
+            {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">{% render 'icon', icon: 'chevron-left' %}</a>{%- endif -%}
+            {%- for part in paginate.parts -%}
+              {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- else -%}<span class="{% if part.title == paginate.current_page %}current{% endif %}">{{ part.title }}</span>{%- endif -%}
+            {%- endfor -%}
+            {%- if paginate.next -%}<a href="{{ paginate.next.url }}">{% render 'icon', icon: 'chevron-right' %}</a>{%- endif -%}
+          </nav>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- else -%}
+      <div class="empty-state"><p class="text-muted">{{ 'templates.search.no_results_html' | t: terms: search.terms }}</p></div>
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "Suche", "settings": [] }
+{% endschema %}

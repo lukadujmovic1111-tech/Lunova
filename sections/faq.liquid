@@ -1,0 +1,80 @@
+{%- liquid
+  case section.settings.color_scheme
+    when 'surface' then assign sc = 'section--surface'
+    when 'sand' then assign sc = 'section--sand'
+    when 'ink' then assign sc = 'section--ink'
+    else assign sc = ''
+  endcase
+-%}
+
+<section class="section {{ sc }}">
+  <div class="page-width">
+    <div class="section__header section__header--center">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow eyebrow--center">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="reveal">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}<p class="section__lead mx-auto reveal reveal--delay-1">{{ section.settings.subheading }}</p>{%- endif -%}
+    </div>
+
+    <div class="faq reveal" {% if section.settings.exclusive %}data-accordion-exclusive{% endif %}>
+      {%- for block in section.blocks -%}
+        <details class="faq__item" {{ block.shopify_attributes }}>
+          <summary class="faq__summary">
+            <span>{{ block.settings.question }}</span>
+            <span class="faq__icon">{% render 'icon', icon: 'caret' %}</span>
+          </summary>
+          <div class="faq__panel rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.contact_label != blank -%}
+      <div class="text-center reveal" style="margin-top:2.5rem;">
+        <p class="text-muted" style="margin-bottom:1rem;">{{ section.settings.contact_text }}</p>
+        <a href="{{ section.settings.contact_link | default: '/pages/kontakt' }}" class="btn btn--outline">{{ section.settings.contact_label }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "Farbschema", "default": "bg", "options": [ { "value": "bg", "label": "Cream" }, { "value": "surface", "label": "Weiß" }, { "value": "sand", "label": "Sand" }, { "value": "ink", "label": "Dunkel" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "FAQ" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Häufige Fragen" },
+    { "type": "textarea", "id": "subheading", "label": "Unterüberschrift" },
+    { "type": "checkbox", "id": "exclusive", "label": "Nur eine Frage gleichzeitig geöffnet", "default": true },
+    { "type": "header", "content": "Kontakt-Hinweis (optional)" },
+    { "type": "text", "id": "contact_text", "label": "Text", "default": "Noch Fragen offen?" },
+    { "type": "text", "id": "contact_label", "label": "Button — Text", "default": "Kontakt aufnehmen" },
+    { "type": "url", "id": "contact_link", "label": "Button — Link" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Frage",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Frage", "default": "Frage" },
+        { "type": "richtext", "id": "answer", "label": "Antwort", "default": "<p>Antwort</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "item", "settings": { "question": "Wie oft sollte ich Lunova verwenden?", "answer": "<p>Die Anwendung hängt vom jeweiligen Produkt und deiner Routine ab. Starte mit kurzen Anwendungen und orientiere dich an den Produkthinweisen.</p>" } },
+        { "type": "item", "settings": { "question": "Ist Lunova für zuhause geeignet?", "answer": "<p>Ja, Lunova ist für eine einfache Anwendung zuhause konzipiert. Bitte beachte immer die Hinweise in der Bedienungsanleitung.</p>" } },
+        { "type": "item", "settings": { "question": "Kann ich Lunova mit meiner Skincare kombinieren?", "answer": "<p>Ja, Lunova kann Teil deiner Beauty-Routine sein. Achte darauf, deine Haut vor der Anwendung zu reinigen und verwende Produkte so, wie es für deine Haut angenehm ist.</p>" } },
+        { "type": "item", "settings": { "question": "Wann sehe ich erste Veränderungen?", "answer": "<p>Jede Haut und jeder Körper reagiert individuell. Lunova ist als langfristiges Wellness- und Beauty-Ritual gedacht, nicht als kurzfristiges Wunderversprechen.</p>" } },
+        { "type": "item", "settings": { "question": "Wie lange dauert eine Anwendung?", "answer": "<p>Je nach Produkt und Routine reichen oft wenige Minuten. Die genaue Empfehlung findest du beim jeweiligen Produkt.</p>" } },
+        { "type": "item", "settings": { "question": "Gibt es eine Garantie?", "answer": "<p>Diese Information pflegst du bitte hier ein, sobald deine Garantiebedingungen feststehen.</p>" } },
+        { "type": "item", "settings": { "question": "Wie funktioniert der Versand?", "answer": "<p>Versandinformationen kannst du hier hinterlegen und an deine echten Lunova-Bedingungen anpassen.</p>" } },
+        { "type": "item", "settings": { "question": "Kann ich Lunova zurückgeben?", "answer": "<p>Rückgabeinformationen kannst du hier hinterlegen und an deine echten Lunova-Richtlinien anpassen.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

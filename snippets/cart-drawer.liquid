@@ -1,0 +1,86 @@
+{%- comment -%}
+  Side cart drawer. Hydrated/updated by global.js (cart-drawer custom element).
+  Server-renders the current cart so there is no empty flash on load.
+{%- endcomment -%}
+{%- if settings.cart_type == 'drawer' -%}
+<cart-drawer
+  id="CartDrawer"
+  class="cart-drawer"
+  aria-hidden="true"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'cart.general.title' | t }}"
+  data-money-format="{{ shop.money_format | escape }}"
+  data-empty-text="{{ 'cart.general.empty' | t | escape }}"
+  data-continue-text="{{ 'cart.general.continue_shopping' | t | escape }}"
+  data-remove-text="{{ 'cart.general.remove' | t | escape }}">
+
+  <div class="cart-drawer__head">
+    <h2 class="cart-drawer__title">{% render 'icon', icon: 'cart' %} {{ 'cart.general.title' | t }}</h2>
+    <button class="header__action" type="button" data-panel-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icon', icon: 'close' %}</button>
+  </div>
+
+  <div class="cart-drawer__body" data-cart-body>
+    {%- if cart.item_count == 0 -%}
+      <div class="cart-drawer__empty">
+        {% render 'icon', icon: 'cart' %}
+        <p>{{ 'cart.general.empty' | t }}</p>
+        <button class="btn btn--outline btn--sm" type="button" data-panel-close>{{ 'cart.general.continue_shopping' | t }}</button>
+      </div>
+    {%- else -%}
+      {%- for item in cart.items -%}
+        <div class="line-item" data-line-item>
+          <a class="line-item__media" href="{{ item.url }}">
+            {%- if item.image -%}
+              <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.product.title | escape }}" loading="lazy" width="76" height="76">
+            {%- endif -%}
+          </a>
+          <div class="line-item__content">
+            <a href="{{ item.url }}"><p class="line-item__title">{{ item.product.title }}</p></a>
+            {%- unless item.variant.title contains 'Default' -%}
+              <p class="line-item__variant">{{ item.variant.title }}</p>
+            {%- endunless -%}
+            <div class="line-item__row">
+              <div class="qty">
+                <button type="button" data-line-step="down" data-line="{{ forloop.index }}" aria-label="{{ 'accessibility.quantity_decrease' | t }}">&minus;</button>
+                <input type="text" value="{{ item.quantity }}" readonly aria-label="{{ 'products.product.quantity' | t }}">
+                <button type="button" data-line-step="up" data-line="{{ forloop.index }}" aria-label="{{ 'accessibility.quantity_increase' | t }}">&plus;</button>
+              </div>
+              <div class="line-item__price">
+                {%- if item.original_line_price > item.final_line_price -%}
+                  <span class="price__compare">{{ item.original_line_price | money }}</span>
+                {%- endif -%}
+                {{ item.final_line_price | money }}
+              </div>
+            </div>
+            <button class="line-item__remove" type="button" data-line-remove data-line="{{ forloop.index }}">{{ 'cart.general.remove' | t }}</button>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  <div class="cart-drawer__foot" data-cart-footer {% if cart.item_count == 0 %}hidden{% endif %}>
+    {%- if settings.cart_note_text != blank -%}
+      <div class="rte text-muted" style="font-size:0.85rem;margin-bottom:0.75rem;">{{ settings.cart_note_text }}</div>
+    {%- endif -%}
+    <div class="cart-drawer__subtotal">
+      <span>{{ 'cart.general.subtotal' | t }}</span>
+      <strong data-cart-subtotal>{{ cart.items_subtotal_price | money }}</strong>
+    </div>
+    <p class="cart-drawer__taxnote">{{ 'cart.general.taxes_and_shipping_at_checkout' | t }}</p>
+    <form action="{{ routes.cart_url }}" method="post">
+      <button type="submit" name="checkout" class="btn btn--block">{{ 'cart.general.checkout' | t }}</button>
+    </form>
+    <a href="{{ routes.cart_url }}" class="btn btn--ghost btn--block btn--sm" style="margin-top:0.5rem;">{{ 'cart.general.view_cart' | t }}</a>
+
+    {%- if settings.cart_show_trust -%}
+      <div class="cart-drawer__trust">
+        <span>{% render 'icon', icon: 'lock' %} Sichere Bezahlung</span>
+        <span>{% render 'icon', icon: 'truck' %} Versand im Checkout</span>
+        <span>{% render 'icon', icon: 'refresh' %} Einfache Rückgabe</span>
+      </div>
+    {%- endif -%}
+  </div>
+</cart-drawer>
+{%- endif -%}

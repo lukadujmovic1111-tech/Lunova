@@ -1,0 +1,98 @@
+{%- liquid
+  case section.settings.color_scheme
+    when 'surface' then assign sc = 'section--surface'
+    when 'sand' then assign sc = 'section--sand'
+    when 'ink' then assign sc = 'section--ink'
+    else assign sc = ''
+  endcase
+  assign reverse = ''
+  if section.settings.media_position == 'right'
+    assign reverse = 'media-text--reverse'
+  endif
+-%}
+
+<section class="section {{ sc }}">
+  <div class="page-width">
+    <div class="media-text {{ reverse }}">
+      <div class="media-text__media reveal">
+        {%- if section.settings.image != blank -%}
+          {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '500,750,1000,1200', sizes: '(min-width: 990px) 45vw, 100vw', alt: section.settings.heading }}
+        {%- else -%}
+          {% render 'placeholder' %}
+        {%- endif -%}
+        {%- if section.settings.show_badge -%}
+          <div class="media-text__badge">
+            {%- assign bp = section.settings.badge_rating | times: 1.0 | divided_by: 5.0 | times: 100 -%}
+            <div class="rating"><span class="rating__stars" style="--p: {{ bp }}%"></span></div>
+            <small>{{ section.settings.badge_text }}</small>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="media-text__body reveal reveal--delay-1">
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2>{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<div class="rte section__lead">{{ section.settings.text }}</div>{%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="media-text__mini">
+            {%- for block in section.blocks -%}
+              <div class="media-text__mini-item" {{ block.shopify_attributes }}>
+                {% render 'icon', icon: block.settings.icon %}
+                <span>{{ block.settings.text }}</span>
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ section.settings.button_link | default: '#' }}" class="btn {% if sc == 'section--ink' %}btn--light{% else %}btn--outline{% endif %}">{{ section.settings.button_label }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Marken-Intro",
+  "tag": "section",
+  "settings": [
+    { "type": "select", "id": "color_scheme", "label": "Farbschema", "default": "bg", "options": [ { "value": "bg", "label": "Cream" }, { "value": "surface", "label": "Weiß" }, { "value": "sand", "label": "Sand" }, { "value": "ink", "label": "Dunkel" } ] },
+    { "type": "select", "id": "media_position", "label": "Bildposition", "default": "right", "options": [ { "value": "left", "label": "Links" }, { "value": "right", "label": "Rechts" } ] },
+    { "type": "text", "id": "eyebrow", "label": "Kleiner Text oben", "default": "Über Lunova" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Wellness, die sich wie ein Ritual anfühlt." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Lunova wurde für Menschen entwickelt, die Hautpflege, Entspannung und moderne Wellness-Technologie bewusst in ihren Alltag integrieren möchten. Wenige Minuten Licht, ein ruhiger Moment und ein Gerät, das sich nahtlos in deine Routine einfügt.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button — Text", "default": "Unsere Mission" },
+    { "type": "url", "id": "button_link", "label": "Button — Link" },
+    { "type": "header", "content": "Bild" },
+    { "type": "image_picker", "id": "image", "label": "Bild" },
+    { "type": "header", "content": "Schwebendes Badge (optional)" },
+    { "type": "checkbox", "id": "show_badge", "label": "Badge anzeigen", "default": true },
+    { "type": "range", "id": "badge_rating", "label": "Bewertung (Platzhalter)", "min": 0, "max": 5, "step": 0.1, "default": 4.9 },
+    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "Geliebt von der Lunova Community" }
+  ],
+  "blocks": [
+    {
+      "type": "mini",
+      "name": "Mini-Benefit",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "clock", "options": [
+          { "value": "clock", "label": "Uhr" }, { "value": "gem", "label": "Edelstein" }, { "value": "home", "label": "Zuhause" }, { "value": "spa", "label": "Spa" }, { "value": "leaf", "label": "Blatt" }, { "value": "glow", "label": "Glow" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "feather", "label": "Feder" }
+        ] },
+        { "type": "text", "id": "text", "label": "Text", "default": "Benefit" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Marken-Intro",
+      "blocks": [
+        { "type": "mini", "settings": { "icon": "clock", "text": "Wenige Minuten täglich" } },
+        { "type": "mini", "settings": { "icon": "gem", "text": "Hochwertiges Design" } },
+        { "type": "mini", "settings": { "icon": "home", "text": "Einfach für zuhause" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
